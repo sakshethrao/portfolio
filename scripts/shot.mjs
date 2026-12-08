@@ -3,7 +3,7 @@
 // The scene (dev only, ?shot=1) POSTs a PNG to http://localhost:4599/save?name=<name>.
 // A plain save keeps a downsized JPEG in <output-folder> for looking at; adding
 // &poster=1 writes the WebP poster the site ships instead
-// (public/studio/poster-<mood>-<land|port>.webp).
+// (public/studio/poster-<night|desk>-<land|port>.webp).
 import http from "node:http";
 import path from "node:path";
 import { mkdir } from "node:fs/promises";

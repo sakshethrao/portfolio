@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { scroll, subscribeScroll } from "@/lib/scroll";
 import { useActiveSection } from "@/lib/useActiveSection";
-import { useMood } from "@/lib/timeOfDay";
 
 const ITEMS: { label: string; short?: string; href: string; key: string; wide?: boolean }[] = [
   { label: "Builds", href: "/#builds", key: "builds" },
@@ -26,15 +25,16 @@ export function Dock() {
   const pathname = usePathname();
   const section = useActiveSection("section", 0.5, [pathname]);
   // is a dark band under the dock? Then the glass goes clear and the text white
-  const mood = useMood();
-  const [probe, setProbe] = useState(2000);
+  const [probe, setProbe] = useState<number | null>(null);
   useEffect(() => {
     const set = () => setProbe(Math.max(2, window.innerHeight - 44));
     set();
     window.addEventListener("resize", set);
     return () => window.removeEventListener("resize", set);
   }, []);
-  const onDark = useActiveSection("nav", probe, [pathname, mood, probe]) === "light";
+  const band = useActiveSection("nav", probe ?? 2000, [pathname, probe]);
+  // before the page is measured: the homepage opens on the dark desk
+  const onDark = probe === null ? pathname === "/" : band === "light";
   const ring = useRef<SVGCircleElement>(null);
   const left = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLDivElement>(null);

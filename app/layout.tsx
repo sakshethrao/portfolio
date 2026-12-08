@@ -12,13 +12,12 @@ import { Dock } from "@/components/Dock";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/Analytics";
 import { site } from "@/content/site";
-import { TOD_SCRIPT } from "@/lib/timeOfDay";
 
 // display + body: variable, with optical size so 12px labels and 160px
 // headlines are drawn from the same family without looking like the same cut
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  axes: ["opsz"],
   variable: "--font-display",
   display: "swap",
 });
@@ -45,6 +44,7 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
   display: "swap",
+  preload: false, // not on the first screen
 });
 
 const url = "https://sakshethbuilds.com";
@@ -81,11 +81,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${serif.variable} ${mono.variable} ${jakarta.variable}`} suppressHydrationWarning>
-      <head>
-        {/* picks the desk's light (and its poster) from the visitor's clock, before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: TOD_SCRIPT }} />
-      </head>
+    <html lang="en" className={`${display.variable} ${serif.variable} ${mono.variable} ${jakarta.variable}`}>
       <body>
         <AccentProvider>
           <SmoothScroll>

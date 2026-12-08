@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { startTransition, useEffect, useState, type ReactNode } from "react";
 import type { Project } from "@/lib/types";
 import { Showcase } from "./Showcase";
 
@@ -15,7 +15,7 @@ export function BuildsSwitch({ projects, stacked }: { projects: Project[]; stack
   const [pinned, setPinned] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
-    const on = () => setPinned(mq.matches);
+    const on = () => startTransition(() => setPinned(mq.matches));
     on();
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);

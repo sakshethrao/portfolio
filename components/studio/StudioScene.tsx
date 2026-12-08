@@ -5,13 +5,13 @@ import { Canvas, advance, useFrame, useThree, type ThreeEvent } from "@react-thr
 import { ContactShadows, Html } from "@react-three/drei";
 import * as THREE from "three";
 import { studioObjects, type StudioObjectKey } from "@/content/studio";
-import { useMood, setMood, type Mood } from "@/lib/timeOfDay";
 import { ItemCtx } from "./objects/primitives";
 import { Lighting, LIGHT } from "./lighting";
 import { useOak } from "./materials";
 import { DeskTop, Mat, Lamp, lampLight } from "./objects/Desk";
 import { Laptop } from "./objects/Laptop";
 import { DemandFrames } from "./Frames";
+import { Ready } from "./Ready";
 import { CctvCamera } from "./objects/CctvCamera";
 import { AiBox, AIBOX_PORT, Phone, Camera35, BoardingPass, ResumeSheet, CricketBall, Paddle, Drone } from "./objects/Things";
 import { Mug, Pencil, Plant, Headphones, Can } from "./objects/Decor";
@@ -224,7 +224,7 @@ function Item({
 /* ---------------------------------------------------------------------------
    The desk and the things that just live on it
    --------------------------------------------------------------------------- */
-function deskParts(layout: Layout, mood: Mood): React.ReactNode[] {
+function deskParts(layout: Layout): React.ReactNode[] {
   const [w, d] = layout.desk;
   const D = layout.decor;
   // the can's label turns to face whoever is looking at the desk
@@ -232,7 +232,7 @@ function deskParts(layout: Layout, mood: Mood): React.ReactNode[] {
   const parts: React.ReactNode[] = [
     <DeskTop key="top" w={w} d={d} />,
     <Mat key="mat" size={D.mat.size} position={D.mat.pos} />,
-    <group key="lamp" position={D.lamp.pos} rotation={[0, D.lamp.ry, 0]}><Lamp on={LIGHT[mood].lamp} /></group>,
+    <group key="lamp" position={D.lamp.pos} rotation={[0, D.lamp.ry, 0]}><Lamp on={LIGHT.night.lamp} /></group>,
     <group key="mug" position={D.mug}><Mug /></group>,
     <group key="pencil" position={D.pencil}><Pencil /></group>,
     <group key="plant" position={D.plant}><Plant /></group>,
@@ -261,89 +261,10 @@ function useStages(total: number) {
 }
 
 /* ---------------------------------------------------------------------------
-   Start-up: compile every shader off the main thread first, then let the
-   first frame through and tell the page the desk is live.
-   --------------------------------------------------------------------------- */
-function Ready({ onCompiled, onFirstFrame, onReady }: { onCompiled: () => void; onFirstFrame: () => void; onReady: () => void }) {
-  const { gl, scene, camera, invalidate } = useThree();
-  const frameloop = useThree((s) => s.frameloop);
-  const armed = useRef(false);
-  const done = useRef(false);
-  const frames = useRef(0);
-
-  useEffect(() => {
-    let alive = true;
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const fire = () => {
-      if (!alive || done.current) return;
-      done.current = true;
-      performance.mark("studio:live");
-      onReady();
-    };
-    performance.mark("studio:mounted");
-    const go = () => {
-      if (!alive) return;
-      performance.mark("studio:compiled");
-      armed.current = true;
-      onCompiled();
-      t = setTimeout(fire, 1500); // a hidden tab never gets a frame; don't wait on one
-    };
-    // send the textures to the GPU one per tick first, so the first frame
-    // doesn't have to decode and upload all of them in one go
-    const textures = new Set<THREE.Texture>();
-    scene.traverse((o) => {
-      const mat = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
-      for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) {
-        const sm = m as THREE.MeshStandardMaterial;
-        for (const tx of [sm.map, sm.normalMap, sm.roughnessMap, sm.emissiveMap]) if (tx && tx.image) textures.add(tx);
-      }
-    });
-    const queue = [...textures];
-    const upload = () => {
-      if (!alive) return;
-      const tx = queue.pop();
-      if (!tx || document.hidden) {
-        gl.compileAsync(scene, camera).then(go, go);
-        return;
-      }
-      try {
-        gl.initTexture(tx);
-      } catch {
-        // the first frame will upload it instead
-      }
-      t = setTimeout(upload, 0);
-    };
-    upload();
-    return () => {
-      alive = false;
-      if (t) clearTimeout(t);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // ask for the first frame once the loop has actually been switched on
-  useEffect(() => {
-    if (frameloop !== "never" && armed.current) invalidate();
-  }, [frameloop, invalidate]);
-
-  useFrame(() => {
-    if (!armed.current || done.current) return;
-    const n = ++frames.current;
-    if (n === 1) onFirstFrame(); // the desk is drawn; now the contact shadows, in a frame of their own
-    if (n >= 4) {
-      done.current = true;
-      performance.mark("studio:live");
-      onReady();
-    } else invalidate();
-  });
-  return null;
-}
-
-/* ---------------------------------------------------------------------------
-   Dev only (?shot=1): render the scene at a set size and mood and hand the
+   Dev only (?shot=1): render the scene at a set size and hand the
    frame to scripts/shot.mjs. This is how the hero posters are made.
    --------------------------------------------------------------------------- */
-type ShotOpts = { name: string; w?: number; h?: number; p?: number; mood?: Mood; bg?: string; frames?: number; poster?: boolean };
+type ShotOpts = { name: string; w?: number; h?: number; p?: number; bg?: string; frames?: number; poster?: boolean };
 function ShotHook({ progress }: { progress: StudioProgress }) {
   const get = useThree((s) => s.get);
   useEffect(() => {
@@ -353,8 +274,7 @@ function ShotHook({ progress }: { progress: StudioProgress }) {
       const { gl } = get();
       return { calls: gl.info.render.calls, triangles: gl.info.render.triangles, programs: gl.info.programs?.length, textures: gl.info.memory.textures, geometries: gl.info.memory.geometries };
     };
-    w.__shot = async ({ name, w: W = 1600, h: H = 800, p = 0, mood, bg, frames = 8, poster }) => {
-      if (mood) setMood(mood);
+    w.__shot = async ({ name, w: W = 1600, h: H = 800, p = 0, bg, frames = 8, poster }) => {
       for (let i = 0; i < frames; i++) {
         await new Promise((r) => setTimeout(r, 70));
         // the canvas keeps snapping back to its container, so insist
@@ -403,7 +323,6 @@ function Contents({
   setHovered,
   onSelect,
   captions,
-  mood,
   onCompiled,
   onReady,
 }: {
@@ -414,7 +333,6 @@ function Contents({
   setHovered: (k: StudioObjectKey | null) => void;
   onSelect: (k: StudioObjectKey) => void;
   captions: boolean;
-  mood: Mood;
   onCompiled: () => void;
   onReady: () => void;
 }) {
@@ -425,23 +343,25 @@ function Contents({
     const l = lampLight(layout.decor.lamp.pos, layout.decor.lamp.ry);
     return layout.decor.lamp.aim ? { at: l.at, to: layout.decor.lamp.aim } : l;
   }, [layout]);
-  const common = { accent, hovered, setHovered, onSelect, visibleCaptions: captions };
-  const I = layout.items;
-  const L = LIGHT[mood];
-
-  const desk = deskParts(layout, mood);
-  const items: React.ReactNode[] = [
-    <Item key="cctv" id="cctv" slot={I.cctv} {...common}><CctvCamera track={!reduce} accent={accent} cableTo={cable} ir={mood === "night" ? 2.2 : 0.06} /></Item>,
-    <Item key="aibox" id="aibox" slot={I.aibox} {...common}><AiBox accent={accent} /></Item>,
-    <Item key="laptop" id="laptop" slot={I.laptop} {...common}><Laptop glow={L.glow} /></Item>,
-    <Item key="phone" id="phone" slot={I.phone} {...common}><Phone glow={L.glow} /></Item>,
-    <Item key="camera" id="camera" slot={I.camera} {...common}><Camera35 /></Item>,
-    <Item key="pass" id="pass" slot={I.pass} {...common}><BoardingPass /></Item>,
-    <Item key="resume" id="resume" slot={I.resume} {...common}><ResumeSheet /></Item>,
-    <Item key="ball" id="ball" slot={I.ball} {...common}><CricketBall /></Item>,
-    <Item key="paddle" id="paddle" slot={I.paddle} {...common}><Paddle /></Item>,
-    <Item key="drone" id="drone" slot={I.drone} {...common}><Drone /></Item>,
-  ];
+  // memoised so that adding one object doesn't re-render all the others
+  const desk = useMemo(() => deskParts(layout), [layout]);
+  const items = useMemo<React.ReactNode[]>(() => {
+    const common = { accent, hovered, setHovered, onSelect, visibleCaptions: captions };
+    const I = layout.items;
+    const L = LIGHT.night;
+    return [
+      <Item key="cctv" id="cctv" slot={I.cctv} {...common}><CctvCamera track={!reduce} accent={accent} cableTo={cable} ir={2.2} /></Item>,
+      <Item key="aibox" id="aibox" slot={I.aibox} {...common}><AiBox accent={accent} /></Item>,
+      <Item key="laptop" id="laptop" slot={I.laptop} {...common}><Laptop glow={L.glow} /></Item>,
+      <Item key="phone" id="phone" slot={I.phone} {...common}><Phone glow={L.glow} /></Item>,
+      <Item key="camera" id="camera" slot={I.camera} {...common}><Camera35 /></Item>,
+      <Item key="pass" id="pass" slot={I.pass} {...common}><BoardingPass /></Item>,
+      <Item key="resume" id="resume" slot={I.resume} {...common}><ResumeSheet /></Item>,
+      <Item key="ball" id="ball" slot={I.ball} {...common}><CricketBall /></Item>,
+      <Item key="paddle" id="paddle" slot={I.paddle} {...common}><Paddle /></Item>,
+      <Item key="drone" id="drone" slot={I.drone} {...common}><Drone /></Item>,
+    ];
+  }, [layout, cable, accent, hovered, setHovered, onSelect, captions, reduce]);
   const total = 1 + desk.length + items.length;
   const stage = useStages(total);
   const [grounded, setGrounded] = useState(false);
@@ -449,7 +369,7 @@ function Contents({
 
   return (
     <>
-      <Lighting mood={mood} area={Math.max(...layout.desk) * 0.78} lamp={lamp} />
+      <Lighting mood="night" area={Math.max(...layout.desk) * 0.78} lamp={lamp} />
       <Rig progress={progress} reduce={reduce} layout={layout} />
       <ItemCtx.Provider value={{ hover: false, accent: "#000" }}>{desk.slice(0, stage - 1)}</ItemCtx.Provider>
       {items.slice(0, Math.max(0, stage - 1 - desk.length))}
@@ -484,7 +404,6 @@ export default function StudioScene({
   /** the first live frame is on screen */
   onReady: () => void;
 }) {
-  const mood = useMood();
   const [compiled, setCompiled] = useState(false);
   const [hovered, setHoveredState] = useState<StudioObjectKey | null>(null);
   const setHovered = (k: StudioObjectKey | null) => {
@@ -520,7 +439,11 @@ export default function StudioScene({
       // nothing is drawn until the shaders are compiled, so start-up never
       // blocks the page on a synchronous compile
       frameloop={compiled && active ? "demand" : "never"}
-      shadows
+      // not plain `shadows`: that asks for PCFSoft, which three swaps for PCF on the
+      // first frame, discarding every precompiled shader and freezing the page
+      shadows="percentage"
+      // by default the canvas is not sized, so never starts, until scrolling stops
+      resize={{ scroll: false }}
       dpr={[1, 1.5]}
       gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1 }}
       camera={{ fov: 30, near: 0.1, far: 40, position: [-2.9, 0.75, 1.9] }}
@@ -529,8 +452,8 @@ export default function StudioScene({
       onPointerMissed={() => setHovered(null)}
     >
       <Suspense fallback={null}>
-        <DemandFrames watch={`${hovered}|${captions}|${accent}|${mood}`} />
-        <Contents progress={progress} accent={accent} reduce={reduce} hovered={hovered} setHovered={setHovered} onSelect={onSelect} captions={captions} mood={mood} onCompiled={() => setCompiled(true)} onReady={onReady} />
+        <DemandFrames watch={`${hovered}|${captions}|${accent}`} />
+        <Contents progress={progress} accent={accent} reduce={reduce} hovered={hovered} setHovered={setHovered} onSelect={onSelect} captions={captions} onCompiled={() => setCompiled(true)} onReady={onReady} />
         <ShotHook progress={progress} />
       </Suspense>
     </Canvas>

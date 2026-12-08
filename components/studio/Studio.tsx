@@ -11,25 +11,12 @@ import { scroll, scrollTo, subscribeScroll } from "@/lib/scroll";
 import { useAccent } from "@/components/AccentProvider";
 import { Magnetic } from "@/components/Magnetic";
 import { StudioFallback } from "./StudioFallback";
-import { MOODS, setMood, useMood } from "@/lib/timeOfDay";
 
 // The 3D code is big, so it starts downloading the moment this file runs,
 // not after the page has hydrated. The poster covers the wait.
 const loadScene = () => import("./StudioScene");
-if (typeof window !== "undefined") {
-  void loadScene();
-  for (const [href, as] of [["/studio/oak-diff.webp", "image"], ["/studio/oak-nor.webp", "image"], ["/studio/oak-rough.webp", "image"], ["/studio/room.hdr", "fetch"]]) {
-    const l = document.createElement("link");
-    l.rel = "preload";
-    l.as = as;
-    l.href = href;
-    l.crossOrigin = "anonymous";
-    document.head.appendChild(l);
-  }
-}
+if (typeof window !== "undefined") void loadScene();
 const StudioScene = dynamic(loadScene, { ssr: false });
-
-const MOOD_LABEL = { morning: "MORNING", day: "DAY", golden: "GOLDEN HOUR", night: "NIGHT" } as const;
 
 /** no WebGL (or the context died): fall back to the drawn desk */
 class SceneBoundary extends Component<{ onFail: () => void; children: ReactNode }, { failed: boolean }> {
@@ -61,7 +48,6 @@ export function Studio() {
   // the first real frame is on screen. "under" = the camera hasn't moved yet,
   // so the poster stays put beneath the canvas instead of cross-fading with it
   const [live, setLive] = useState<false | "under" | "swap">(false);
-  const mood = useMood();
   // The desk is the first thing on the page, so it starts building as soon as
   // the page has painted, scrolling or not. The work is cut into small steps
   // (see StudioScene), so it no longer needs to wait for a quiet moment.
@@ -120,6 +106,7 @@ export function Studio() {
   const identityOpacity = useTransform(mv, [0, 0.3], [1, 0]);
   const identityY = useTransform(mv, [0, 0.3], [0, -60]);
   const hintOpacity = useTransform(mv, [0, 0.15], [1, 0]);
+  const deskPosterOpacity = useTransform(mv, [0.3, 0.6], [0, 1]);
   const deskLabelOpacity = useTransform(mv, [0.55, 0.75], [0, 1]);
 
   const onSelect = (key: StudioObjectKey) => {
@@ -138,7 +125,7 @@ export function Studio() {
     <section
       id="studio"
       data-section="studio"
-      data-nav={mood === "night" ? "light" : undefined}
+      data-nav="light"
       ref={wrap}
       style={{ position: "relative", height: pinned ? "260vh" : "auto" }}
       onPointerMove={(e) => hover === "cctv" && setMouse({ x: e.clientX, y: e.clientY })}
@@ -161,6 +148,8 @@ export function Studio() {
             {/* the same frame as a picture, so the desk is there on first paint */}
             <div className="studio-poster-wrap" data-live={live || undefined} aria-hidden>
               <div className="studio-poster" />
+              {/* and the whole desk, for anyone who scrolls before the live one is up */}
+              <motion.div className="studio-poster studio-poster-desk" style={{ opacity: deskPosterOpacity }} />
             </div>
             <div style={{ position: "absolute", inset: 0, opacity: live ? 1 : 0, transition: "opacity 0.6s var(--ease)" }}>
               <SceneBoundary onFail={() => setWebgl(false)}>
@@ -219,15 +208,6 @@ export function Studio() {
             <motion.div className="mono wrap studio-hint" style={{ position: "absolute", left: 0, right: 0, bottom: 26, display: "flex", justifyContent: "space-between", fontSize: 10.5, letterSpacing: "0.08em", color: "var(--faint)", pointerEvents: "none", opacity: deskLabelOpacity }}>
               <span>HOVER ANYTHING ON IT</span>
             </motion.div>
-            {/* the desk is lit by the visitor's clock; this lets them change it */}
-            <button
-              type="button"
-              className="mono studio-light"
-              onClick={() => setMood(MOODS[(MOODS.indexOf(mood) + 1) % MOODS.length])}
-              title="The desk is lit by your local time. Click to change it."
-            >
-              LIGHT · {MOOD_LABEL[mood]} ↻
-            </button>
           </>
         )}
 

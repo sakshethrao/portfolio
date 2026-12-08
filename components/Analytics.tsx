@@ -4,8 +4,8 @@ import { site } from "@/content/site";
 /**
  * Google Analytics 4.
  *
- * Loaded with `afterInteractive` so gtag never competes with first paint or
- * the scroll work — the tag is ~100KB of main-thread JS and this page is
+ * Loaded with `lazyOnload` so gtag never competes with first paint, the desk
+ * or the scroll work (`afterInteractive` also preloads it at high priority) — the tag is ~100KB of main-thread JS and this page is
  * deliberately smooth.
  *
  * Only runs on the real site: skipped in local development and on Vercel
@@ -23,8 +23,8 @@ export function Analytics() {
 
   return (
     <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
-      <Script id="ga-init" strategy="afterInteractive">
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="lazyOnload" />
+      <Script id="ga-init" strategy="lazyOnload">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());

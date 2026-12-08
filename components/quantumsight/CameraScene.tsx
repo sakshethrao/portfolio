@@ -4,26 +4,27 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
-import { useMood } from "@/lib/timeOfDay";
 import { ItemCtx, Surface } from "@/components/studio/objects/primitives";
 import { plate } from "@/components/studio/objects/geo";
 import { useOak } from "@/components/studio/materials";
 import { Lighting } from "@/components/studio/lighting";
 import { DemandFrames } from "@/components/studio/Frames";
+import { Ready } from "@/components/studio/Ready";
 import { CctvCamera } from "@/components/studio/objects/CctvCamera";
 import { AiBox } from "@/components/studio/objects/Things";
 
 /**
  * The camera and the box, alone on a corner of the desk — for the
- * QuantumSight page. Same objects and the same light as the studio; the
- * camera still follows. This page stays white, so after dark it borrows the
- * golden-hour light rather than going black.
+ * QuantumSight page. Same objects as the studio; the camera still follows.
+ * This page is white, so it uses a warm light rather than the desk's night.
  */
 export default function CameraScene({ accent }: { accent: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(true);
-  const tod = useMood();
-  const mood = tod === "night" ? "golden" : tod;
+  // drawn only once the shaders are compiled, shown only once it looks right
+  const [compiled, setCompiled] = useState(false);
+  const [grounded, setGrounded] = useState(false);
+  const [live, setLive] = useState(false);
   const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
@@ -37,17 +38,18 @@ export default function CameraScene({ accent }: { accent: string }) {
   return (
     <div ref={host} style={{ position: "relative", width: "100%", aspectRatio: "5 / 4", maxHeight: 520 }} aria-hidden>
       <Canvas
-        frameloop={active ? "demand" : "never"}
-        shadows
+        frameloop={compiled && active ? "demand" : "never"}
+        shadows="percentage"
+        resize={{ scroll: false }} // or it won't start until scrolling stops
         dpr={[1, 1.75]}
         gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1 }}
         camera={{ fov: 28, near: 0.1, far: 30, position: [-1.9, 1.05, 2.3] }}
         onCreated={({ camera }) => camera.lookAt(-0.15, 0.42, 0)}
-        style={{ position: "absolute", inset: 0 }}
+        style={{ position: "absolute", inset: 0, opacity: live ? 1 : 0, transition: "opacity 0.6s var(--ease)" }}
       >
         <Suspense fallback={null}>
-          <DemandFrames watch={mood} />
-          <Lighting mood={mood} area={2.4} />
+          <DemandFrames />
+          <Lighting mood="golden" area={2.4} />
           <Slab />
           <ItemCtx.Provider value={{ hover: false, accent }}>
             <group position={[-0.45, 0, 0]}>
@@ -58,7 +60,8 @@ export default function CameraScene({ accent }: { accent: string }) {
               <AiBox accent={accent} />
             </group>
           </ItemCtx.Provider>
-          <ContactShadows position={[0, 0.003, 0]} opacity={0.5} scale={4} blur={1.8} far={1} resolution={512} frames={1} color="#2a1c10" />
+          {grounded && <ContactShadows position={[0, 0.003, 0]} opacity={0.5} scale={4} blur={1.8} far={1} resolution={512} frames={1} color="#2a1c10" />}
+          <Ready onCompiled={() => setCompiled(true)} onFirstFrame={() => setGrounded(true)} onReady={() => setLive(true)} />
         </Suspense>
       </Canvas>
     </div>

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef } from "react";
 import { useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
-import type { Mood } from "@/lib/timeOfDay";
 
 type V3 = [number, number, number];
 
@@ -16,7 +15,6 @@ type V3 = [number, number, number];
  * reflections in glass and metal.
  */
 export type MoodSpec = {
-  label: string;
   sun: { pos: V3; color: string; power: number; soft: number };
   sky: { pos: V3; color: string; power: number };
   /** how much of the room's own light reaches the desk */
@@ -28,27 +26,11 @@ export type MoodSpec = {
   exposure: number;
 };
 
+export type Mood = "night" | "golden";
+
+/** the desk is always night; golden is for the QuantumSight page, which is white */
 export const LIGHT: Record<Mood, MoodSpec> = {
-  morning: {
-    label: "MORNING",
-    sun: { pos: [5.6, 3.3, 1.6], color: "#ffdfc0", power: 3.3, soft: 5 },
-    sky: { pos: [-4, 3, -2], color: "#cfe0ff", power: 0.45 },
-    room: 0.62,
-    lamp: 0,
-    glow: 0.75,
-    exposure: 0.98,
-  },
-  day: {
-    label: "DAY",
-    sun: { pos: [4.2, 5.4, 2.6], color: "#fff6ea", power: 3.3, soft: 3.5 },
-    sky: { pos: [-4, 3, -2], color: "#dfe8ff", power: 0.4 },
-    room: 0.7,
-    lamp: 0,
-    glow: 0.75,
-    exposure: 0.94,
-  },
   golden: {
-    label: "GOLDEN HOUR",
     sun: { pos: [5.2, 2.3, -3.2], color: "#ffa55c", power: 3.8, soft: 6 },
     sky: { pos: [-4, 4, 3], color: "#b8c6f2", power: 0.5 },
     room: 0.5,
@@ -57,7 +39,6 @@ export const LIGHT: Record<Mood, MoodSpec> = {
     exposure: 1.05,
   },
   night: {
-    label: "NIGHT",
     sun: { pos: [-4, 5, -4.5], color: "#9db2ff", power: 0.85, soft: 6 },
     sky: { pos: [3, 4, 4], color: "#8fa0dc", power: 0.22 },
     room: 0.2,
@@ -66,6 +47,30 @@ export const LIGHT: Record<Mood, MoodSpec> = {
     exposure: 1.18,
   },
 };
+
+/**
+ * Compile the reflection filter's shaders off the main thread; left to
+ * fromScene they block the page for half a second on a first visit.
+ * shortcut: uses PMREMGenerator internals (three has no public call for these
+ * two shaders), recheck when upgrading three. If they move, this does nothing.
+ */
+async function warm(gl: THREE.WebGLRenderer, pmrem: THREE.PMREMGenerator) {
+  try {
+    const p = pmrem as unknown as { _setSize(n: number): void; _allocateTargets(): THREE.WebGLRenderTarget; _lodMeshes: THREE.Mesh[]; _ggxMaterial: THREE.Material; _blurMaterial: THREE.Material };
+    p._setSize(256); // fromScene's default, so it reuses what is made here
+    const target = p._allocateTargets();
+    const group = new THREE.Group();
+    for (const m of [p._ggxMaterial, p._blurMaterial]) group.add(new THREE.Mesh(p._lodMeshes[0].geometry, m));
+    const before = gl.getRenderTarget();
+    gl.setRenderTarget(target); // the shader differs when drawing to a target
+    const ready = gl.compileAsync(group, new THREE.OrthographicCamera());
+    gl.setRenderTarget(before);
+    await ready;
+    target.dispose();
+  } catch {
+    // fromScene compiles them itself
+  }
+}
 
 /* the room: the photographed interior plus two bright panels (a window with
    mullions and a ceiling bounce) so glass and metal pick up crisp highlights */
@@ -91,13 +96,20 @@ function Room({ level }: { level: number }) {
     for (const z of [-2.4, -0.8, 0.8, 2.4]) panel(1.25, 4.2, [8, 3.2, z], "#fff3e2", 7);
     panel(9, 4, [0, 7, -1], "#ffffff", 1.1);
     const pmrem = new THREE.PMREMGenerator(gl);
-    const rt = pmrem.fromScene(room, 0.015, 0.1, 100);
-    pmrem.dispose();
-    scene.environment = rt.texture;
-    invalidate();
+    let rt: THREE.WebGLRenderTarget | null = null;
+    let alive = true;
+    void warm(gl, pmrem).then(() => {
+      if (alive) {
+        rt = pmrem.fromScene(room, 0.015, 0.1, 100);
+        scene.environment = rt.texture;
+        invalidate();
+      }
+      pmrem.dispose();
+    });
     return () => {
+      alive = false;
       scene.environment = null;
-      rt.dispose();
+      rt?.dispose();
       room.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.isMesh) {

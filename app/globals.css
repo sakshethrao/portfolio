@@ -464,8 +464,7 @@ button {
 }
 
 /* ---------------------------------------------------------------------------
-   The desk's light follows the visitor's clock (html[data-tod], set before
-   first paint by the inline script in the root layout).
+   The desk. A picture of it paints first; the live one fades in over it.
    --------------------------------------------------------------------------- */
 .studio-poster-wrap {
   position: absolute;
@@ -485,41 +484,17 @@ button {
 .studio-poster {
   position: absolute;
   inset: 0;
-  background-repeat: no-repeat;
-  background-position: center;
+  background: url(/studio/poster-night-land.webp) center no-repeat;
   background-size: auto 100%; /* same vertical field of view as the live camera */
 }
-html[data-tod="morning"] .studio-poster { background-image: url(/studio/poster-morning-land.webp); }
-html[data-tod="day"] .studio-poster { background-image: url(/studio/poster-day-land.webp); }
-html[data-tod="golden"] .studio-poster { background-image: url(/studio/poster-golden-land.webp); }
-html[data-tod="night"] .studio-poster { background-image: url(/studio/poster-night-land.webp); }
+.studio-poster-desk { background-color: #0b0d11; background-image: url(/studio/poster-desk-land.webp); }
 @media (max-aspect-ratio: 1049/1000) {
-  html[data-tod="morning"] .studio-poster { background-image: url(/studio/poster-morning-port.webp); }
-  html[data-tod="day"] .studio-poster { background-image: url(/studio/poster-day-port.webp); }
-  html[data-tod="golden"] .studio-poster { background-image: url(/studio/poster-golden-port.webp); }
-  html[data-tod="night"] .studio-poster { background-image: url(/studio/poster-night-port.webp); }
+  .studio-poster { background-image: url(/studio/poster-night-port.webp); }
+  .studio-poster-desk { background-image: url(/studio/poster-desk-port.webp); }
 }
 @media (prefers-reduced-motion: reduce) {
   .studio-poster-wrap { display: none; }
 }
-
-.studio-light {
-  position: absolute;
-  right: var(--pad);
-  bottom: 14px;
-  z-index: 3;
-  min-height: 40px;
-  padding: 0 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: 99px;
-  background: transparent;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
-}
-.studio-light:hover { color: var(--ink); border-color: var(--ink); }
 
 /* a pointer on each demo's first action: an ordinary arrow cursor glides in,
    clicks, and repeats until the visitor does it themselves */
@@ -547,9 +522,8 @@ html[data-tod="night"] .studio-poster { background-image: url(/studio/poster-nig
   100% { transform: translate(0, 0); opacity: 0; }
 }
 
-/* after dark the top of the page is a dark room: the stage and its type invert */
-#studio { transition: background-color 0.6s var(--ease); }
-html[data-tod="night"] #studio {
+/* the top of the page is a dark room: the stage and its type invert */
+#studio {
   background: #0b0d11;
   --ink: #f3efe7;
   --muted: rgba(243, 239, 231, 0.7);
@@ -558,23 +532,19 @@ html[data-tod="night"] #studio {
   --line-strong: rgba(243, 239, 231, 0.3);
   color: var(--ink);
 }
-html[data-tod="night"] #studio .pill-solid { color: #0b0d11; }
-html[data-tod="night"] #studio .pill-solid:hover { color: var(--on-accent); }
-html[data-tod="night"] #studio .studio-cap { --ink: #121212; }
-/* until React is up, the nav can't know it sits on the dark hero */
-html[data-tod="night"][data-home] .site-nav:not([data-hydrated]) { color: #fff !important; }
+#studio .pill-solid { color: #0b0d11; }
+#studio .pill-solid:hover { color: var(--on-accent); }
+#studio .studio-cap { --ink: #121212; }
 
 /* small text links stay small, but on touch screens their hit area grows to a
    comfortable ~40px without moving anything */
 @media (pointer: coarse) {
   .link-underline,
-  footer button,
-  .site-nav a {
+  footer button {
     position: relative;
   }
   .link-underline::after,
-  footer button::after,
-  .site-nav a::after {
+  footer button::after {
     content: "";
     position: absolute;
     inset: -13px -6px;
@@ -709,7 +679,6 @@ html[data-tod="night"][data-home] .site-nav:not([data-hydrated]) { color: #fff !
 footer { padding-bottom: var(--dock-space); }
 @media (max-width: 1180px) {
   .studio-hint { bottom: calc(var(--dock-space) + 6px) !important; }
-  .studio-light { bottom: var(--dock-space); }
 }
 
 /* ---------------------------------------------------------------------------
@@ -833,10 +802,6 @@ footer { padding-bottom: var(--dock-space); }
   transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1) 0.12s, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.12s, visibility 0s;
 }
 .show-frame-cap { min-height: 40px; padding: 12px 18px 14px; border-top: 1px solid var(--line); font-size: 10px; letter-spacing: 0.06em; line-height: 1.5; color: var(--faint); }
-/* on a phone the light switch and the hint would share one line; the switch wins */
-@media (max-width: 640px) {
-  .studio-hint { display: none !important; }
-}
 
 /* over a dark band the dock is clear glass with white text */
 .dock[data-on="dark"],
@@ -853,3 +818,6 @@ html[data-stage-dark] .dock {
 .dock[data-on="dark"] .dock-link:hover, html[data-stage-dark] .dock .dock-link:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
 .dock[data-on="dark"] .dock-link[data-active], html[data-stage-dark] .dock .dock-link[data-active] { color: #fff; background: rgba(255, 255, 255, 0.18); }
 .dock[data-on="dark"] :focus-visible, html[data-stage-dark] .dock :focus-visible { outline-color: #fff; }
+@media (max-width: 640px) {
+  .studio-hint { display: none !important; }
+}
