@@ -240,7 +240,7 @@ export function TwoCentsDemo() {
                   fontFamily: font,
                 }}
               >
-                {posted ? typed : open ? "Your reply is above — edit it there" : "Add a comment…"}
+                {posted ? typed : open ? "Your reply is above, edit it there" : "Add a comment…"}
               </button>
             </article>
           </div>
@@ -279,7 +279,7 @@ export function TwoCentsDemo() {
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, padding: "12px 12px 6px", fontSize: 13.5, fontWeight: 800 }}>
               <span>Your two cents</span>
-              <span style={{ color: c.blue, fontWeight: 700, fontSize: 11.5, whiteSpace: "nowrap" }}>7 free left</span>
+              <span style={{ color: c.blue, fontWeight: 700, fontSize: 11.5, whiteSpace: "nowrap" }}>{posted ? 1 : 2} free left today</span>
             </div>
             <div style={{ display: "flex", gap: 6, padding: "0 12px 8px" }}>
               <Tab selected={!posted} count={posted ? 0 : 1}>Drafts</Tab>

@@ -48,7 +48,7 @@ export function Builds() {
               </h2>
             </div>
             <p style={{ gridColumn: "1 / span 12", fontSize: 15, lineHeight: 1.5, color: "var(--muted)", margin: 0, maxWidth: 300 }} className="builds-note">
-              Some are businesses, some are working apps, and some are experiments that started with a random idea.
+              Most of these work right here on the page, so click around. A few started as a random idea.
             </p>
           </div>
         </Reveal>

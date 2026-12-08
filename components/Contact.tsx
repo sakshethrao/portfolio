@@ -12,7 +12,7 @@ export function Contact() {
         </h2>
         <div className="grid-12" style={{ marginTop: "clamp(28px, 4vw, 48px)", rowGap: 24, alignItems: "center" }}>
           <p style={{ gridColumn: "1 / span 12", fontSize: "clamp(16px, 1.6vw, 20px)", lineHeight: 1.5, color: "var(--muted)", margin: 0, maxWidth: 440 }} className="contact-note">
-            Could be a product idea, a QuantumSight pilot, a role you&rsquo;re hiring for, or just something you think I&rsquo;d find interesting. I&rsquo;d love to hear about it.
+            Could be a product idea, a QuantumSight pilot or a role you&rsquo;re hiring for. If you just want to talk cricket, that works too.
           </p>
           <div style={{ gridColumn: "1 / span 12", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }} className="contact-actions">
             <Magnetic>

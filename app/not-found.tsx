@@ -8,7 +8,7 @@ export default function NotFound() {
         Nothing built here.
       </h1>
       <p style={{ fontSize: 17, color: "var(--muted)", margin: "18px 0 28px", maxWidth: 420 }}>
-        This page doesn&rsquo;t exist — or hasn&rsquo;t been built yet.
+        This page doesn&rsquo;t exist, or I haven&rsquo;t built it yet.
       </p>
       <Link href="/" className="mono pill-solid" style={{ alignSelf: "flex-start" }}>
         ← Back home

@@ -11,20 +11,20 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "QuantumSight",
   description:
-    "QuantumSight makes existing CCTV cameras understand what they see — an edge box on top of the hardware a building already has.",
+    "QuantumSight adds AI to the CCTV cameras a building already has, so someone hears about a fire or a safety incident while it's happening.",
 };
 
 const PIPELINE = [
-  { n: "01", label: "Existing CCTV", note: "We connect to the CCTV system that is already installed." },
-  { n: "02", label: "QS AI Box", note: "A small box on site runs the models on the video locally." },
-  { n: "03", label: "Cloud", note: "Anything that needs a second look gets checked further." },
-  { n: "04", label: "Alerts", note: "Someone gets told when it matters, instead of watching 40 tiles." },
+  { n: "01", label: "Existing CCTV", note: "We plug into the CCTV system you already have." },
+  { n: "02", label: "QS AI Box", note: "A small box on site does the detecting, right next to the cameras." },
+  { n: "03", label: "Cloud", note: "If something needs a second look, it gets checked again here." },
+  { n: "04", label: "Alerts", note: "Someone gets told when it matters, so nobody has to sit and watch 40 screens." },
 ];
 
 const SHOTS: Shot[] = [
-  { key: "feed", label: "Live feed", src: "/quantumsight/feed-crop.jpg", w: 1202, h: 535, caption: "Live feed — every camera, detections drawn in real time" },
-  { key: "analysis", label: "Analysis", src: "/quantumsight/analysis-crop.jpg", w: 1202, h: 535, caption: "Per-camera analysis with the model set that's running" },
-  { key: "config", label: "Config", src: "/quantumsight/config-crop.jpg", w: 1204, h: 466, caption: "Detection models and confidence thresholds, per site" },
+  { key: "feed", label: "Live feed", src: "/quantumsight/feed-crop.jpg", w: 1202, h: 535, caption: "Every camera live, with detections drawn on top" },
+  { key: "analysis", label: "Analysis", src: "/quantumsight/analysis-crop.jpg", w: 1202, h: 535, caption: "One camera up close, and what it's looking for" },
+  { key: "config", label: "Config", src: "/quantumsight/config-crop.jpg", w: 1204, h: 466, caption: "What each site wants to detect, and how sure it has to be" },
 ];
 
 export default function QuantumSightPage() {
@@ -40,7 +40,7 @@ export default function QuantumSightPage() {
             Your cameras could be doing <span className="serif-i" style={{ fontSize: "1.1em" }}>a lot more</span>.
           </>
         }
-        lead="Most buildings already have cameras everywhere. Someone still has to watch them, or go through the footage after something has already happened."
+        lead="Most buildings already have cameras everywhere. Someone still has to watch them, or go through the footage after something has happened."
         aside={<CameraStage />}
       />
 
@@ -51,7 +51,7 @@ export default function QuantumSightPage() {
             <div className="eyebrow qs-label" style={{ gridColumn: "1 / span 12" }}>The problem</div>
             <div className="qs-body" style={{ gridColumn: "1 / span 12" }}>
               <p className="display" style={{ fontSize: "clamp(22px, 3vw, 40px)", fontWeight: 400, lineHeight: 1.1, margin: 0, maxWidth: 640 }}>
-                Footage only matters after something has already gone wrong.
+                Nobody can watch 40 screens at once.
               </p>
               <p style={{ fontSize: 16, lineHeight: 1.65, color: "var(--muted)", marginTop: 18, maxWidth: 520 }}>{cs?.approach}</p>
             </div>
@@ -67,7 +67,7 @@ export default function QuantumSightPage() {
               <div style={{ gridColumn: "1 / span 12" }} className="qs-body">
                 <div className="eyebrow" style={{ color: "rgba(255,255,255,0.5)", marginBottom: 14 }}>What it sees</div>
                 <h2 className="display" style={{ fontWeight: 500, fontSize: "clamp(30px, 4.6vw, 68px)", margin: 0 }}>
-                  Running today, against real feeds.
+                  This is the real dashboard, on real cameras.
                 </h2>
               </div>
             </div>
@@ -135,7 +135,7 @@ export default function QuantumSightPage() {
             </div>
             <p style={{ fontSize: 16, lineHeight: 1.65, color: "var(--muted)", margin: 0, maxWidth: 520 }}>{cs?.outcome}</p>
             <p className="mono" style={{ fontSize: 11, letterSpacing: "0.06em", color: "var(--faint)", marginTop: 20 }}>
-              BUILT WITH — {(qs?.tech ?? []).join(" · ").toUpperCase()}
+              BUILT WITH {(qs?.tech ?? []).join(" · ").toUpperCase()}
             </p>
           </div>
         </Reveal>
@@ -148,7 +148,7 @@ export default function QuantumSightPage() {
             <h2 className="display" style={{ fontWeight: 500, fontSize: "clamp(34px, 6vw, 92px)", margin: 0, maxWidth: 900 }}>
               Think this could be <span className="serif-i" style={{ fontSize: "1.08em" }}>useful</span>?
             </h2>
-            <p style={{ fontSize: 16, lineHeight: 1.6, color: "rgba(255,255,255,0.65)", margin: "18px 0 30px", maxWidth: 400 }}>If you manage a building with CCTV already in it, I&rsquo;d be interested in talking.</p>
+            <p style={{ fontSize: 16, lineHeight: 1.6, color: "rgba(255,255,255,0.65)", margin: "18px 0 30px", maxWidth: 400 }}>If you look after a building that already has CCTV, I&rsquo;d like to talk to you about a pilot.</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Magnetic>
                 <a href={`mailto:${site.email}?subject=QuantumSight pilot`} className="pill-solid" style={{ background: "#fff", color: "var(--ink)", borderColor: "#fff" }}>

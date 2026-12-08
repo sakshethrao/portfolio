@@ -246,7 +246,7 @@ export function Studio() {
       <ul style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", margin: -1, padding: 0, listStyle: "none" }}>
         {studioObjects.map((o) => (
           <li key={o.key}>
-            <Link href={o.href}>{o.label} — {o.line}</Link>
+            <Link href={o.href}>{o.label}: {o.line}</Link>
           </li>
         ))}
       </ul>

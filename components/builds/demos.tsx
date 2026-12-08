@@ -6,15 +6,15 @@ import { TwoCentsDemo } from "@/components/twocents/TwoCentsDemo";
 export const DEMOS: Record<string, { node: React.ReactNode; caption: string }> = {
   twocents: {
     node: <TwoCentsDemo />,
-    caption: "RECREATION — CLICK THE COMMENT BOX AND WATCH THE REPLY WRITE ITSELF. THE FEED IS A STAND-IN, NOT LINKEDIN'S UI",
+    caption: "CLICK THE COMMENT BOX AND THE REPLY WRITES ITSELF. THIS IS A RECREATION, AND THE FEED ISN'T LINKEDIN'S REAL SCREEN",
   },
   parchi: {
     node: <ParchiDemo />,
-    caption: "INTERACTIVE DEMO — DROP THE RECEIPT, THEN CHECK THE DASHBOARD",
+    caption: "TRY IT. PROCESS THE SCREENSHOT, THEN OPEN THE DASHBOARD. IT'S A DEMO WITH MADE-UP PAYMENTS",
   },
   "influencer-payment-os": {
     node: <MakeFlow />,
-    caption: "INTERACTIVE DEMO — HIT RUN ONCE, WATCH IT MOVE THROUGH THE SCENARIO",
+    caption: "HIT RUN ONCE AND WATCH IT GO STEP BY STEP. IT'S A REPLAY OF MY TEST RUN ON SAMPLE DATA",
   },
 };
 

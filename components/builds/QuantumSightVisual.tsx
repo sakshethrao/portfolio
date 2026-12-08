@@ -10,7 +10,7 @@ export function QuantumSightVisual({ play }: { play?: boolean }) {
     <div style={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)" }}>
       <Image
         src="/quantumsight/feed-crop.jpg"
-        alt="QuantumSight live feed — every camera, detections drawn in real time"
+        alt="QuantumSight live feed showing every camera, with detections drawn on top"
         fill
         sizes="(max-width: 900px) 100vw, 60vw"
         style={{ objectFit: "cover", objectPosition: "left top", opacity: 0.42, filter: "saturate(0.7)" }}

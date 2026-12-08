@@ -55,9 +55,9 @@ export function Experience() {
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", marginTop: 32 }}>
             <Magnetic>
-              <a href={site.resume.file} target="_blank" rel="noreferrer" className="pill-solid">Full résumé ↗</a>
+              <a href={site.resume.file} target="_blank" rel="noreferrer" className="pill-solid">Open my resume ↗</a>
             </Magnetic>
-            <a href={site.resume.file} download className="pill-outline">Download ↓</a>
+            <a href={site.resume.file} download className="pill-outline">Download PDF ↓</a>
             <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="mono link-underline" style={{ fontSize: 11.5, letterSpacing: "0.04em", marginLeft: 8, color: "var(--muted)" }}>
               LINKEDIN ↗
             </a>

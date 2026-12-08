@@ -172,7 +172,7 @@ function Strip({ photos, onOpen }: { photos: Photo[]; onOpen: (i: number) => voi
           ))}
         </motion.div>
         <motion.div className="mono" style={{ position: "absolute", top: 90, left: "var(--pad)", x: xSlow, fontSize: 10.5, letterSpacing: "0.1em", color: "var(--faint)", pointerEvents: "none" }}>
-          SCROLL — THE STRIP MOVES SIDEWAYS
+          KEEP SCROLLING, IT MOVES SIDEWAYS
         </motion.div>
         <motion.div className="mono" style={{ position: "absolute", top: 90, right: "var(--pad)", fontSize: 11, letterSpacing: "0.1em", color: "var(--muted)" }}>
           {counter}

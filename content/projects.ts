@@ -21,11 +21,11 @@ export const projects: Project[] = [
     liveUrl: "https://2cents.live",
     caseStudy: {
       problem:
-        "Commenting is how people notice you on LinkedIn. Most of us write two, run out of things to say and give up — and the AI shortcuts all read like AI.",
+        "Commenting is how people notice you on LinkedIn. Most of us write two, run out of things to say and give up. The AI tools that offer to help all sound like AI.",
       approach:
-        "Click into a post's comment box and the reply is already there, writing itself in while you read it. Change the tone, keep your own words, or post it. It only reads a post when you act on one, and it remembers everyone you've talked to.",
+        "Click into a comment box and a reply starts writing itself in. Change the tone, fix the wording, or post it as it is. It only reads a post when you click on one, and it remembers who you've talked to.",
       outcome:
-        "Live at 2cents.live, extension 0.4.5. Seven comments are free, then ₹299 a month. Claude does the drafting; Supabase, Sentry and PostHog sit behind it.",
+        "It's live at 2cents.live. You get 2 free comments a day, and paid plans start at ₹299 a month. Claude writes the drafts.",
     },
   },
   {
@@ -34,24 +34,24 @@ export const projects: Project[] = [
     tagline: "Your CCTV cameras could be doing a lot more than recording.",
     status: "BUILDING",
     category: "Computer vision",
-    period: "2025 — now",
+    period: "2025 to now",
     layout: "feature",
     featured: true,
     tech: ["YOLOv8", "Edge Inference", "Python", "React"],
     image: "/quantumsight/analysis.jpg",
     caseStudy: {
       problem:
-        "Most buildings already have cameras everywhere. Someone still has to watch them, or go through the footage after something has already happened.",
+        "Most buildings already have cameras everywhere. Someone still has to watch them, or go through the footage after something has happened.",
       approach:
-        "We connect AI to the cameras that are already installed. Instead of only recording, they can flag the things someone needs to look at — a fire, someone in a restricted area, a safety incident.",
-      outcome: "A working prototype running against live camera feeds, and we're running early pilots now.",
+        "We connect AI to the cameras that are already up. When it spots a fire, or someone in an area they shouldn't be in, it tells a person right then.",
+      outcome: "The prototype works on live camera feeds, and we're running early pilots now.",
       stages: [
         { label: "Concept", state: "done" },
         { label: "Prototype", state: "done" },
         { label: "Pilot", state: "current" },
         { label: "Scale", state: "todo" },
       ],
-      notes: ["Existing CCTV → QS AI Box (edge) → cloud inference → alerts dashboard."],
+      notes: ["Existing CCTV → QS AI Box on site → cloud check → alerts dashboard."],
     },
   },
   {
@@ -60,37 +60,37 @@ export const projects: Project[] = [
     tagline: "An app for parents to find a nanny they can actually trust.",
     status: "LIVE",
     category: "Marketplace app",
-    period: "2025",
+    period: "2026",
     layout: "device",
     featured: true,
     tech: ["Next.js", "Supabase", "Claude Code"],
     caseStudy: {
       problem:
-        "Finding someone you trust with your child usually starts with asking friends, family and apartment groups, and there's no easy way to check anyone before they're in your home.",
+        "Finding a nanny usually starts with asking friends, family and the apartment group. There's no easy way to check anyone before they're in your home.",
       approach:
-        "An app for both sides. Parents say what they need and compare profiles; nannies put up their experience and find work. Verification sits at the front of it, and there are free training courses for nannies.",
-      outcome: "The preview on this page is the real interface, running screen for screen.",
-      notes: ["Next.js and Supabase. Warm rather than clinical — it's a decision people are nervous about."],
+        "Parents search by location, compare profiles and book a trial before they decide. Nannies put up their experience and find work nearby. Verification comes first, and nannies get free training courses.",
+      outcome: "The preview on this page follows the app screen by screen.",
+      notes: ["Built on Next.js and Supabase. I kept the design warm because parents are already nervous about this one."],
     },
   },
   {
     slug: "parchi",
     title: "Parchi",
-    tagline: "A simpler way for a shop to track UPI payments — screenshot it and it logs itself.",
+    tagline: "A shop screenshots a UPI payment and it logs itself.",
     status: "DEMO",
     category: "Retail · UPI ledger",
-    period: "2025",
+    period: "2026",
     layout: "browser",
     featured: true,
     tech: ["Next.js", "Supabase", "Tesseract OCR", "Recharts"],
     githubUrl: "https://github.com/sakshethrao/QR-payment-dashboard",
     caseStudy: {
       problem:
-        "Small shops take payments all day and keep track of them on memory or paper chits. It gets messy fast, and reconciling at closing time is worse.",
+        "Small shops take UPI payments all day and keep track of them in their heads or on paper chits. Then someone has to tally it all at closing time.",
       approach:
-        "Drop in a payment screenshot and OCR reads the amount, UPI ID, bank and reference number, flags anything it isn't sure about for a quick check, and files it against a customer.",
+        "You drop in a payment screenshot and it reads the amount, UPI ID, bank and reference number. If it isn't sure about something it asks you to check. Then it files the payment under that customer.",
       outcome:
-        "A working demo — screenshot processing, revenue by day and week, a pending-review queue and per-customer history. Nobody is running a shop on it yet.",
+        "It's a working demo. You can see revenue by day and week, what still needs checking and each customer's history. Nobody is running a shop on it yet.",
     },
   },
   {
@@ -104,11 +104,11 @@ export const projects: Project[] = [
     tech: ["Make.com", "Google Sheets", "Gmail", "Google Docs"],
     caseStudy: {
       problem:
-        "Running the campaign is one thing. Getting everyone paid, and remembering who still owes what, is another — and it's usually done by hand.",
+        "Once an influencer campaign is done, someone still has to raise the invoices and keep track of every payment date. Usually that's one person and a spreadsheet.",
       approach:
-        "Two Make.com automations over a Google Sheet. One raises and emails invoices. The other watches every payment date and sends the right reminder — upcoming, due, overdue, escalation — and logs what it did.",
+        "It's still a spreadsheet, with two Make.com automations on top. One raises the invoices and emails them. The other checks every payment date, sends a reminder when one is coming up, due or late, and logs what it sent.",
       outcome:
-        "An experiment on sample campaign data. A test run generated two invoices and sent nine reminder emails, which is what the demo here replays.",
+        "It's an experiment on sample data. My test run made two invoices and sent nine emails, and the demo here replays that run.",
     },
   },
   {
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     tagline: "A streetwear marketplace I started in college, and my first real attempt at a business.",
     status: "ARCHIVED",
     category: "D2C marketplace",
-    period: "2020 — 2022",
+    period: "2020 to 2022",
     layout: "compact",
     tech: ["Marketplace ops", "Meta Ads", "GTM"],
     figures: [
@@ -127,11 +127,11 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       problem:
-        "India had a lot of good independent streetwear labels and no easy place to find them or buy from them in one go.",
+        "India had plenty of good small streetwear labels, and no one place to find them or buy from them.",
       approach:
-        "Co-founded a commission-based marketplace and ran it with a team of nine. I worked across brand partnerships, ads, customers and operations — pretty much everything that needed doing.",
+        "I co-founded a marketplace that took a commission on each sale, and ran it with a team of nine. I did brand partnerships, ads, customers and operations, so pretty much whatever needed doing.",
       outcome:
-        "₹10L+ in GMV and 1,000+ customers at a sub-₹250 CAC, at roughly 3–4× ROAS. We closed it in 2022. It was the first thing I built where people spent their own money, which taught me more than the rest of it put together.",
+        "We did ₹10L+ in sales and got 1,000+ customers, at under ₹250 each. We closed it in 2022. It was the first thing I built where people spent their own money, and that taught me more than the rest of it put together.",
     },
   },
 
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     tagline: "One line on what it is.",
     status: "LIVE",             // LIVE | BUILDING | DEMO | EXPERIMENT | ARCHIVED
     category: "Web app",
-    period: "2025",
+    period: "2026",
     layout: "panel",           // feature | device | browser | panel | terminal | compact
     tech: ["React", "Supabase"],
     liveUrl: "https://...",

@@ -8,7 +8,7 @@ export const site = {
   role: "Strategy · Operations · Building",
   /** shown under the hero headline — two short sentences, plain speech */
   intro:
-    "I started a streetwear marketplace in college, spent four years at KPMG, and now I'm working on QuantumSight and a few smaller products. I get curious about things and usually end up trying to build them.",
+    "I ran a streetwear marketplace in college, then spent four years at KPMG. Now I'm at Masters' Union, building QuantumSight and a few smaller apps. I get curious about things and usually end up trying to build them.",
   location: "Gurugram, India",
   /** blinking status line in the hero */
   nowBuilding: "Currently building QuantumSight.",
@@ -30,18 +30,8 @@ export const site = {
 
   resume: {
     file: "/saksheth-rao-cv.pdf",
-    updated: "2026",
+    updated: "Nov 2026",
   },
-
-  /** the Index. label → shown in the overlay; section → matches data-section on the page */
-  nav: [
-    { label: "Studio", href: "/#studio", section: "studio" },
-    { label: "Builds", href: "/#builds", section: "builds" },
-    { label: "QuantumSight", href: "/quantumsight", section: "quantumsight" },
-    { label: "Experience", href: "/#experience", section: "experience" },
-    { label: "Travel", href: "/gallery", section: "travel" },
-    { label: "Résumé", href: "/resume", section: "resume" },
-  ],
 
   /** accent colour picker — first entry is the default. Flat colours only. */
   accents: [

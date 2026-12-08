@@ -2,40 +2,46 @@ import type { Role } from "@/lib/types";
 
 /**
  * Professional background. Kept short on purpose — this is a builder's site,
- * not a career timeline. The full detail lives in the CV on /resume.
+ * not a career timeline. The full detail lives in the CV on /resume, and every
+ * number here has to match it.
  */
 
 export const roles: Role[] = [
   {
     company: "QuantumSight",
     title: "Founder",
-    period: "2025 — now",
+    period: "2025 to now",
     location: "Remote",
-    summary: "Working on AI that helps businesses get more out of the CCTV cameras they already have.",
+    summary: "We put AI on the CCTV cameras a building already has, so someone hears about a fire or a safety incident while it's happening.",
   },
   {
     company: "KPMG",
     title: "Consultant",
-    period: "2022 — 2026",
+    period: "2022 to 2026",
     location: "Gurugram",
     summary:
-      "Almost four years with clients across telecom, automotive and quick commerce — working out how a business actually ran, finding the gaps and figuring out how to close them. Joined as an Analyst, left as a Consultant.",
+      "Almost four years with telecom, automotive and quick commerce clients. Most of the job was finding what was leaking or broken and getting people to fix it. I joined as an Analyst and left as a Consultant.",
     points: [
-      "Flagged $8M in revenue leakage from unreported licensing liabilities; closed access-control gaps across 10 systems, mitigating ₹1Cr+ in risk.",
-      "Worked on Blinkit's post-acquisition integration — access controls and DPDP data-privacy remediation.",
-      "Market-entry analysis for Lyca Mobile (South Africa mobile money) and Iraq's telecom regulator.",
+      "Found $8M in unreported licence fees for Iraq's telecom regulator.",
+      "Worked with Blinkit after its acquisition, tightening who could get into customer data and pushing through the fixes it needed for the DPDP Act.",
+      "Closed access gaps across 10 critical systems, which cut ₹1Cr+ of financial risk.",
+      "Worked out how Lyca Mobile could enter mobile money in South Africa.",
+      "Wrote 40+ client proposals, which helped win work including a ₹50L contract with Blinkit.",
+      "Taught advanced Excel to 50+ colleagues.",
     ],
   },
   {
     company: "Nicho",
     title: "Co-Founder",
-    period: "2020 — 2022",
+    period: "2020 to 2022",
     location: "Pune",
     summary:
-      "Started a streetwear marketplace in college. Worked on everything from finding brands and running ads to customers and day-to-day operations.",
+      "A marketplace for Made-in-India streetwear that I co-founded in college. I found the brands, ran the ads, talked to customers and chased orders, with a team of nine.",
     points: [
-      "Onboarded 18 brands through 250+ founder conversations; grew to 1,000+ customers at a sub-₹250 CAC with a team of 9.",
-      "~3–4× ROAS and a 20–25% repeat rate across 25+ campaigns and launches.",
+      "Had 250+ conversations with brand founders and signed 18 of them.",
+      "Got to 1,000+ customers at under ₹250 each, and 20 to 25% came back to buy again.",
+      "Ran 25+ campaigns and launches, with ads returning 3 to 4× what we spent.",
+      "Cut the time it took to onboard a brand by 40%.",
     ],
   },
 ];
@@ -43,28 +49,20 @@ export const roles: Role[] = [
 /** rendered as a lighter tier on /resume */
 export const earlier: Role[] = [
   {
-    company: "KPMG — Risk Advisory",
+    company: "KPMG Risk Advisory",
     title: "Intern",
-    period: "Jan – Jul 2022",
+    period: "Jan to Jul 2022",
     location: "Gurugram",
     summary:
-      "Automotive: lifted asset utilisation 20% and surfaced ₹15L+ in misplaced finished-goods inventory.",
-  },
-  {
-    company: "Bajaj Allianz General Insurance",
-    title: "Data Analyst Intern",
-    period: "Jul – Sep 2021",
-    location: "Pune",
-    summary:
-      "Reworked the UX of a cross-selling platform and built the data pipelines behind it.",
+      "Helped an automotive plant get 20% more use out of its vehicles, and found ₹15L+ of finished stock its records had lost track of.",
   },
   {
     company: "AIESEC",
     title: "Business Development Lead",
-    period: "2019 — 2020",
+    period: "2019 to 2020",
     location: "Manipal",
     summary:
-      "Ran BD and community events — ₹45K raised, restaurant partnerships, and OnePlus India as a sponsor.",
+      "Brought in ₹45K, got OnePlus India on board as a sponsor, and had 40+ volunteers out on 25+ community projects.",
   },
 ];
 
@@ -72,14 +70,14 @@ export const education = [
   {
     school: "Masters' Union",
     program: "PG Program in Technology & Business Management",
-    period: "2026 — now",
+    period: "2026 to now",
     location: "Gurugram",
-    note: "Manoj Kohli merit scholarship · Venture Initiation track",
+    note: "Recommended for the Manoj Kohli merit scholarship · ₹1L+ in dropshipping revenue · Built TwoCents",
   },
   {
     school: "Manipal Institute of Technology",
-    program: "B.Tech, Computer & Communication Engineering — Minor in Big Data",
-    period: "2018 — 2022",
+    program: "B.Tech in Computer & Communication Engineering, with a minor in Big Data",
+    period: "2018 to 2022",
     location: "Manipal",
   },
 ];
@@ -92,20 +90,25 @@ export const certifications = [
 
 /** short list rendered near About */
 export const about = {
-  lead: "I started with a clothing business, moved into consulting, and now I build products. Different industries, but it's always been the same thing: figuring out how something works.",
+  lead: "I've sold streetwear, gone through telecom licences for Iraq's regulator and built an app for finding nannies. The part I like is working out how each one runs.",
   body: [
-    "I don't think I've ever stuck to just one thing. I like trying new tools, taking things apart to see how they work, and building things before I fully know how. A lot of what's on this site started that way.",
-    "Outside work I play a lot of cricket, a fair bit of pickleball, and travel when I can. I take a lot of photos too, some of which are actually decent.",
+    "I've never really stuck to one thing. I'll try most new tools, and I usually start building before I fully know how. A lot of what's on this site started that way.",
+    "Outside work I play a lot of cricket (I captained my school's U14 and U16 teams), a fair bit of pickleball, and travel when I can. I take a lot of photos too, some of which are actually decent.",
   ],
   /** small tag rows */
   works: ["Products", "AI", "Startups", "Growth", "Operations"],
   offHours: ["Cricket", "Pickleball", "Travel", "Photography"],
   /** de-emphasised toolkit line, not a logo wall */
   toolkit: [
-    "GTM & ops",
-    "Stakeholder management",
+    "GTM & business development",
     "Advanced Excel",
     "Figma",
     "Premiere / Illustrator / Photoshop",
+    "Google Analytics",
+    "Meta Ads",
+    "Jira",
+    "Supabase",
+    "Vercel",
+    "Make.com",
   ],
 };

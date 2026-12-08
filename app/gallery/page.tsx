@@ -5,7 +5,7 @@ import { photos, galleryIntro } from "@/content/gallery";
 
 export const metadata: Metadata = {
   title: "Travel",
-  description: "A curated photo journal — places, loosely ordered, lightly edited.",
+  description: "Photos from trips, weekends and random places Saksheth Rao found interesting.",
 };
 
 export default function GalleryPage() {
@@ -23,7 +23,7 @@ export default function GalleryPage() {
       />
       {pending && (
         <div className="wrap mono" style={{ fontSize: 11, letterSpacing: "0.06em", color: "var(--faint)", paddingBottom: 24 }}>
-          PHOTOS ARE ON THEIR WAY — THE FRAMES ARE WAITING.
+          PHOTOS ARE ON THEIR WAY.
         </div>
       )}
       <section data-section="travel" style={{ paddingBottom: "clamp(48px, 8vw, 120px)" }}>

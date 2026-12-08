@@ -52,24 +52,24 @@ const url = "https://sakshethbuilds.com";
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title: {
-    default: `${site.name} — I like building things`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | I like building things`,
+    template: `%s | ${site.name}`,
   },
   description:
-    "Saksheth Rao builds products, startups and AI tools. Founder of QuantumSight. A running index of things shipped, things in progress, and things built out of curiosity.",
+    "I'm Saksheth. I ran a streetwear marketplace in college, spent four years at KPMG, and now I'm building QuantumSight and a few apps you can try here.",
   keywords: ["Saksheth Rao", "QuantumSight", "founder", "product", "AI", "computer vision", "portfolio"],
   authors: [{ name: site.name }],
   openGraph: {
     type: "website",
-    title: `${site.name} — I like building things`,
-    description: "Products, startups, AI. Founder of QuantumSight. A builder's portfolio.",
+    title: `${site.name} | I like building things`,
+    description: "QuantumSight, TwoCents, Nurture and a few other things I've built. You can try most of them on the page.",
     url,
     siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — I like building things`,
-    description: "Products, startups, AI. Founder of QuantumSight.",
+    title: `${site.name} | I like building things`,
+    description: "QuantumSight, TwoCents, Nurture and a few other things I've built. You can try most of them on the page.",
   },
   robots: { index: true, follow: true },
 };

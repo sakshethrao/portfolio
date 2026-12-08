@@ -38,7 +38,7 @@ export function SpreadDevice({ project, index, detail = false }: { project: Proj
               <ProjectPhone project={project} maxScale={0.95} />
               {isNurture && (
                 <span className="mono" style={{ fontSize: 10, color: "var(--faint)", letterSpacing: "0.08em" }}>
-                  LIVE PREVIEW — TAP THE BOTTOM BAR
+                  TAP THE BOTTOM BAR TO MOVE AROUND THE APP
                 </span>
               )}
             </motion.div>

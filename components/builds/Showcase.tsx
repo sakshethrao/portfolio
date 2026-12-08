@@ -128,8 +128,8 @@ export function Showcase({ projects }: { projects: Project[] }) {
 }
 
 function caption(p: Project) {
-  if (p.layout === "feature") return "REAL DASHBOARD BEHIND — THE FIRE SCENE IS DRAWN, NOT CAMERA FOOTAGE";
-  if (p.slug === "nurture") return "LIVE PREVIEW — TAP THE BOTTOM BAR";
+  if (p.layout === "feature") return "THE DASHBOARD BEHIND IS REAL. THE FIRE IS DRAWN, NOT CAMERA FOOTAGE";
+  if (p.slug === "nurture") return "TAP THE BOTTOM BAR TO MOVE AROUND THE APP";
   return DEMOS[p.slug]?.caption ?? "";
 }
 
