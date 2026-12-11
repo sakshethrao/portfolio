@@ -38,7 +38,6 @@ export const projects: Project[] = [
     layout: "feature",
     featured: true,
     tech: ["YOLOv8", "Edge Inference", "Python", "React"],
-    image: "/quantumsight/analysis.jpg",
     caseStudy: {
       problem:
         "Most buildings already have cameras everywhere. Someone still has to watch them, or go through the footage after something has happened.",

@@ -23,7 +23,7 @@ const PIPELINE = [
 
 const SHOTS: Shot[] = [
   { key: "feed", label: "Live feed", src: "/quantumsight/feed-crop.jpg", w: 1202, h: 535, caption: "Every camera live, with detections drawn on top" },
-  { key: "analysis", label: "Analysis", src: "/quantumsight/analysis-crop.jpg", w: 1202, h: 535, caption: "One camera up close, and what it's looking for" },
+  { key: "analysis", label: "Analysis", src: "/quantumsight/analysis-crop.jpg", w: 926, h: 403, caption: "One camera up close, and what it's looking for" },
   { key: "config", label: "Config", src: "/quantumsight/config-crop.jpg", w: 1204, h: 466, caption: "What each site wants to detect, and how sure it has to be" },
 ];
 
