@@ -18,4 +18,4 @@ export const studioObjects: { key: StudioObjectKey; label: string; line: string;
   { key: "drone", label: "From above", line: "Some of the travel photos were taken from the air.", href: "/gallery" },
 ];
 
-export const studioHint = "A FEW THINGS ON MY DESK ↓";
+export const studioHint = "A few things on my desk ↓";

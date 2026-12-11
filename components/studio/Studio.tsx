@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { site } from "@/content/site";
 import { studioObjects, studioHint, type StudioObjectKey } from "@/content/studio";
 import { scroll, scrollTo, subscribeScroll } from "@/lib/scroll";
@@ -38,7 +38,9 @@ class SceneBoundary extends Component<{ onFail: () => void; children: ReactNode 
  * back from a close-up of the CCTV camera to the whole desk.
  */
 export function Studio() {
-  const reduce = !!useReducedMotion();
+  // read after mounting, so the first render matches the server's
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
   const router = useRouter();
   const { accent } = useAccent();
   const wrap = useRef<HTMLDivElement>(null);
@@ -125,7 +127,6 @@ export function Studio() {
     <section
       id="studio"
       data-section="studio"
-      data-nav="light"
       ref={wrap}
       style={{ position: "relative", height: pinned ? "260vh" : "auto" }}
       onPointerMove={(e) => hover === "cctv" && setMouse({ x: e.clientX, y: e.clientY })}
@@ -172,7 +173,7 @@ export function Studio() {
             y: pinned ? identityY : 0,
           }}
         >
-          <div className="mono" style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 11, letterSpacing: "0.06em", color: "var(--muted-2)", marginBottom: 22 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 15, color: "var(--muted)", marginBottom: 22 }}>
             <span className="blink" style={{ width: 6, height: 6, borderRadius: 99, background: "var(--accent)", display: "inline-block" }} />
             {site.nowBuilding}
           </div>
@@ -202,11 +203,11 @@ export function Studio() {
         {/* hint + desk label */}
         {pinned && (
           <>
-            <motion.div className="mono wrap studio-hint" style={{ position: "absolute", left: 0, right: 0, bottom: 26, display: "flex", justifyContent: "space-between", fontSize: 10.5, letterSpacing: "0.08em", color: "var(--faint)", pointerEvents: "none", opacity: hintOpacity }}>
+            <motion.div className="wrap studio-hint" style={{ position: "absolute", left: 0, right: 0, bottom: 26, fontSize: 14, color: "var(--muted)", pointerEvents: "none", opacity: hintOpacity }}>
               <span>{studioHint}</span>
             </motion.div>
-            <motion.div className="mono wrap studio-hint" style={{ position: "absolute", left: 0, right: 0, bottom: 26, display: "flex", justifyContent: "space-between", fontSize: 10.5, letterSpacing: "0.08em", color: "var(--faint)", pointerEvents: "none", opacity: deskLabelOpacity }}>
-              <span>HOVER ANYTHING ON IT</span>
+            <motion.div className="wrap studio-hint" style={{ position: "absolute", left: 0, right: 0, bottom: 26, fontSize: 14, color: "var(--muted)", pointerEvents: "none", opacity: deskLabelOpacity }}>
+              <span>Hover anything on it</span>
             </motion.div>
           </>
         )}

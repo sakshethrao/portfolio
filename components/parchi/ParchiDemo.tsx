@@ -59,7 +59,7 @@ export function ParchiDemo() {
             return (
               <button
                 key={t}
-                onClick={() => setStep(t === "dashboard" && !logged ? "upload" : t)}
+                onClick={() => setStep(t)}
                 style={{
                   border: "none",
                   background: "none",
@@ -82,7 +82,7 @@ export function ParchiDemo() {
           {step !== "dashboard" ? (
             <UploadFlow step={step} onDrop={() => setStep("reading")} onLog={() => { setLogged(true); setStep("dashboard"); }} />
           ) : (
-            <Dashboard onReset={() => setStep("upload")} />
+            <Dashboard logged={logged} onReset={() => setStep("upload")} />
           )}
         </div>
       </div>
@@ -271,7 +271,8 @@ const STATS = [
 
 const WEEK = [40, 55, 35, 70, 50, 65, 90];
 
-function Dashboard({ onReset }: { onReset: () => void }) {
+/** the new payment only shows once it has been logged */
+function Dashboard({ logged, onReset }: { logged: boolean; onReset: () => void }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14, minHeight: 340 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
@@ -279,9 +280,9 @@ function Dashboard({ onReset }: { onReset: () => void }) {
           <div key={s.label} style={{ background: c.card, border: `1px solid ${c.border}`, borderRadius: 10, padding: "10px 12px" }}>
             <div style={{ fontSize: 10, color: c.muted, fontWeight: 600 }}>{s.label}</div>
             <div style={{ fontSize: 18, fontWeight: 700, color: c.ink, marginTop: 4 }}>
-              {s.label === "Today's Revenue" ? `₹${(s.base + s.add).toLocaleString("en-IN")}` : s.base + s.add}
+              {s.label === "Today's Revenue" ? `₹${(s.base + (logged ? s.add : 0)).toLocaleString("en-IN")}` : s.base + (logged ? s.add : 0)}
             </div>
-            {s.add > 0 && (
+            {logged && s.add > 0 && (
               <div style={{ fontSize: 10, color: s.accent === "warning" ? c.warning : c.success, fontWeight: 600, marginTop: 2 }}>
                 +{s.label === "Today's Revenue" ? `₹${s.add}` : s.add} just now
               </div>
@@ -308,7 +309,7 @@ function Dashboard({ onReset }: { onReset: () => void }) {
         <div className="mono" style={{ fontSize: 9.5, color: c.faint, letterSpacing: "0.05em", padding: "6px 14px" }}>
           RECENT TRANSACTIONS
         </div>
-        <Row name="Ramesh Kumar" amount="₹450.00" tag="Just now" tagColor={c.success} />
+        {logged && <Row name="Ramesh Kumar" amount="₹450.00" tag="Just now" tagColor={c.success} />}
         <Row name="Priya Verma" amount="₹120.00" tag="1h ago" />
         <Row name="Suresh Traders" amount="₹2,300.00" tag="Yesterday" />
       </div>

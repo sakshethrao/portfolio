@@ -33,7 +33,7 @@ export function AccentSwatches() {
               borderRadius: 99,
               border: active
                 ? "1.5px solid var(--ink)"
-                : "1.5px solid rgba(18,18,18,0.12)",
+                : "1.5px solid transparent",
               background: a.value,
               cursor: "pointer",
               padding: 0,

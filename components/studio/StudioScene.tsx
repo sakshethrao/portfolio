@@ -202,18 +202,19 @@ function Item({
         <div
           className="studio-cap"
           style={{
-            background: "#fff",
-            border: "1px solid rgba(18,18,18,0.18)",
-            padding: "10px 12px",
-            width: 220,
-            fontSize: 12.5,
+            background: "var(--paper-2)",
+            border: "1px solid var(--line-strong)",
+            borderRadius: 8,
+            padding: "11px 14px",
+            width: 230,
+            fontSize: 14,
             lineHeight: 1.45,
-            color: "#121212",
-            boxShadow: "0 8px 24px -12px rgba(18,18,18,0.25)",
+            color: "var(--ink)",
+            boxShadow: "0 12px 30px -12px rgba(0,0,0,0.7)",
             whiteSpace: "normal",
           }}
         >
-          <div className="mono" style={{ fontSize: 10, letterSpacing: "0.08em", color: accent, marginBottom: 4 }}>{meta.label.toUpperCase()} →</div>
+          <div style={{ fontWeight: 600, color: accent, marginBottom: 3 }}>{meta.label} →</div>
           {meta.line}
         </div>
       </Html>
@@ -232,7 +233,7 @@ function deskParts(layout: Layout): React.ReactNode[] {
   const parts: React.ReactNode[] = [
     <DeskTop key="top" w={w} d={d} />,
     <Mat key="mat" size={D.mat.size} position={D.mat.pos} />,
-    <group key="lamp" position={D.lamp.pos} rotation={[0, D.lamp.ry, 0]}><Lamp on={LIGHT.night.lamp} /></group>,
+    <group key="lamp" position={D.lamp.pos} rotation={[0, D.lamp.ry, 0]}><Lamp on={LIGHT.lamp} /></group>,
     <group key="mug" position={D.mug}><Mug /></group>,
     <group key="pencil" position={D.pencil}><Pencil /></group>,
     <group key="plant" position={D.plant}><Plant /></group>,
@@ -348,7 +349,7 @@ function Contents({
   const items = useMemo<React.ReactNode[]>(() => {
     const common = { accent, hovered, setHovered, onSelect, visibleCaptions: captions };
     const I = layout.items;
-    const L = LIGHT.night;
+    const L = LIGHT;
     return [
       <Item key="cctv" id="cctv" slot={I.cctv} {...common}><CctvCamera track={!reduce} accent={accent} cableTo={cable} ir={2.2} /></Item>,
       <Item key="aibox" id="aibox" slot={I.aibox} {...common}><AiBox accent={accent} /></Item>,
@@ -369,7 +370,7 @@ function Contents({
 
   return (
     <>
-      <Lighting mood="night" area={Math.max(...layout.desk) * 0.78} lamp={lamp} />
+      <Lighting area={Math.max(...layout.desk) * 0.78} lamp={lamp} />
       <Rig progress={progress} reduce={reduce} layout={layout} />
       <ItemCtx.Provider value={{ hover: false, accent: "#000" }}>{desk.slice(0, stage - 1)}</ItemCtx.Provider>
       {items.slice(0, Math.max(0, stage - 1 - desk.length))}

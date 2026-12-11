@@ -287,7 +287,7 @@ export function TwoCentsDemo() {
             </div>
 
             <div style={{ padding: "0 12px 12px" }}>
-              <article style={{ minWidth: 0, background: c.card, borderRadius: 14, padding: "10px 11px", display: "grid", gap: 7, border: `1px solid ${c.line}`, boxShadow: "0 4px 14px rgba(17,54,108,0.07)" }}>
+              <article style={{ minWidth: 0, background: c.card, borderRadius: 14, padding: "10px 11px", display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 7, border: `1px solid ${c.line}`, boxShadow: "0 4px 14px rgba(17,54,108,0.07)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <span style={{ width: 28, height: 28, borderRadius: 999, display: "grid", placeItems: "center", fontWeight: 700, fontSize: 11, flexShrink: 0, background: c.blueSoft, color: c.blueDeep }}>
                     {initials(POST.name)}

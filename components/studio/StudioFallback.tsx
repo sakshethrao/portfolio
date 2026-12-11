@@ -8,7 +8,7 @@ import { studioObjects } from "@/content/studio";
  * plain links laid over it. Nothing is lost, it just doesn't move.
  */
 export function StudioFallback() {
-  const s = { fill: "none", stroke: "#121212", strokeWidth: 1.2, vectorEffect: "non-scaling-stroke" as const };
+  const s = { fill: "none", stroke: "#f3efe7", strokeWidth: 1.2, vectorEffect: "non-scaling-stroke" as const };
   const spots: Record<string, [number, number]> = {
     cctv: [14, 30], aibox: [26, 44], laptop: [50, 44], phone: [70, 52], camera: [84, 66], pass: [42, 72], resume: [20, 72], ball: [62, 76], paddle: [78, 86], drone: [10, 88],
   };
@@ -19,7 +19,7 @@ export function StudioFallback() {
         {/* cctv */}
         <path d="M84 250 v-90 M70 250 h28" {...s} />
         <ellipse cx="84" cy="146" rx="24" ry="12" {...s} />
-        <circle cx="104" cy="146" r="4" fill="#121212" />
+        <circle cx="104" cy="146" r="4" fill="#f3efe7" />
         {/* ai box */}
         <path d="M140 232 h70 v14 h-70 z" {...s} />
         {/* laptop */}
@@ -42,21 +42,20 @@ export function StudioFallback() {
           <Link
             key={o.key}
             href={o.href}
-            className="mono"
             title={o.line}
             style={{
               position: "absolute",
               left: `${x}%`,
               top: `${y}%`,
               transform: "translate(-50%, -50%)",
-              background: "#fff",
-              border: "1px solid rgba(18,18,18,0.2)",
-              padding: "5px 9px",
-              fontSize: 10.5,
-              letterSpacing: "0.06em",
+              background: "var(--paper-2)",
+              border: "1px solid var(--line-strong)",
+              borderRadius: 8,
+              padding: "6px 10px",
+              fontSize: 13,
             }}
           >
-            {o.label.toUpperCase()} →
+            {o.label} →
           </Link>
         );
       })}

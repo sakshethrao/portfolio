@@ -1,17 +1,7 @@
 export type ProjectStatus = "LIVE" | "BUILDING" | "DEMO" | "EXPERIMENT" | "ARCHIVED";
 
-/**
- * How a project renders in the Work index. The grid is deliberately not uniform —
- * pick the treatment that fits the project, not a one-size card.
- *
- *  - "feature"  full-width row, room for a custom visual + expandable detail
- *  - "device"   framed inside an iOS device mockup (real app screenshots)
- *  - "browser"  framed inside a browser-window mockup (web app demos)
- *  - "panel"    standard card with a small custom visual slot
- *  - "terminal" card whose visual is a monospace/terminal block
- *  - "compact"  single-line row, for archived / minor work
- */
-export type ProjectLayout = "feature" | "device" | "browser" | "panel" | "terminal" | "compact";
+/** "browser" apps need the full width; "compact" has nothing to click. The demos themselves are in components/builds/demos.tsx. */
+export type ProjectLayout = "feature" | "device" | "browser" | "compact";
 
 export interface Project {
   slug: string;
@@ -33,8 +23,6 @@ export interface Project {
   image?: string;
   /** screenshots shown in the device frame (layout: "device") */
   screens?: string[];
-  /** monospace lines for layout: "terminal" */
-  terminal?: string[];
   /** headline numbers, set at display size (layout: "compact" ledger) */
   figures?: { value: string; label: string }[];
   /** longer-form write-up shown on the detail page / expandable panel */
@@ -47,24 +35,18 @@ export interface Project {
     /** freeform notes, one per paragraph */
     notes?: string[];
   };
+  /** how it actually got built, in order. Only what the history can back up. */
+  story?: { when: string; title: string; body: string }[];
   /** hide from the public site without deleting the entry */
   private?: boolean;
 }
 
-export interface Experiment {
-  title: string;
-  blurb: string;
-  emoji?: string;
-  learned?: string;
-  tech?: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-}
-
 export interface Photo {
   src: string;
-  /** used for alt text + caption */
-  place: string;
+  /** what is in the picture, for people who can't see it */
+  alt: string;
+  /** optional caption */
+  place?: string;
   /** e.g. "Kyoto, Japan" */
   location?: string;
   date?: string;
@@ -79,6 +61,8 @@ export interface Role {
   title: string;
   period: string;
   location?: string;
+  /** the one result to lead with on the homepage */
+  highlight?: string;
   summary?: string;
   points?: string[];
 }

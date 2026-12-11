@@ -23,8 +23,8 @@ export function CameraStage() {
   return (
     <div style={{ position: "relative" }}>
       {gl && <CameraScene accent={accent} />}
-      <span className="mono" style={{ position: "absolute", left: 0, bottom: -6, fontSize: 10, letterSpacing: "0.08em", color: "var(--faint)" }}>
-        IT FOLLOWS YOUR CURSOR
+      <span className="needs-mouse" style={{ display: "block", marginTop: 10, fontSize: 15, color: "var(--muted)" }}>
+        It follows your cursor.
       </span>
     </div>
   );

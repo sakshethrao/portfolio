@@ -27,6 +27,29 @@ export const projects: Project[] = [
       outcome:
         "It's live at 2cents.live. You get 2 free comments a day, and paid plans start at ₹299 a month. Claude writes the drafts.",
     },
+    // every line here is backed by the repo's history (Oct to Nov 2026)
+    story: [
+      {
+        when: "16 October",
+        title: "Version one waited for you to scroll",
+        body: "The extension read the posts you scrolled past, and Claude drafted a comment for each one. You approved the good ones and they went out at set times through the day.",
+      },
+      {
+        when: "19 October",
+        title: "Three days later I rebuilt it",
+        body: "Now nothing gets drafted until you click into a comment box. The reply writes itself in while you're looking at the post, and when you approve it, it goes up right then.",
+      },
+      {
+        when: "20 and 21 October",
+        title: "LinkedIn kept finding new ways to break it",
+        body: "Posts with no comments yet. Company pages. Search results. Promoted posts. Each one needed its own fix, and I put out five versions of the extension in two days.",
+      },
+      {
+        when: "October to November",
+        title: "The free plan took three goes",
+        body: "It started at 3 free comments, then became a trial of 7. In November I settled on 2 a day, every day.",
+      },
+    ],
   },
   {
     slug: "quantumsight",
@@ -77,7 +100,7 @@ export const projects: Project[] = [
     title: "Parchi",
     tagline: "A shop screenshots a UPI payment and it logs itself.",
     status: "DEMO",
-    category: "Retail · UPI ledger",
+    category: "UPI ledger for shops",
     period: "2026",
     layout: "browser",
     featured: true,
@@ -97,7 +120,7 @@ export const projects: Project[] = [
     title: "Influencer Payment OS",
     tagline: "Because chasing influencer payments gets old very quickly.",
     status: "EXPERIMENT",
-    category: "Automation · Make.com",
+    category: "Make.com automation",
     period: "2026",
     layout: "browser",
     tech: ["Make.com", "Google Sheets", "Gmail", "Google Docs"],
@@ -115,14 +138,14 @@ export const projects: Project[] = [
     title: "Nicho",
     tagline: "A streetwear marketplace I started in college, and my first real attempt at a business.",
     status: "ARCHIVED",
-    category: "D2C marketplace",
+    category: "Streetwear marketplace",
     period: "2020 to 2022",
     layout: "compact",
     tech: ["Marketplace ops", "Meta Ads", "GTM"],
     figures: [
       { value: "18", label: "brands" },
       { value: "1,000+", label: "customers" },
-      { value: "₹10L+", label: "GMV" },
+      { value: "₹10L+", label: "in sales" },
     ],
     caseStudy: {
       problem:
@@ -143,7 +166,7 @@ export const projects: Project[] = [
     status: "LIVE",             // LIVE | BUILDING | DEMO | EXPERIMENT | ARCHIVED
     category: "Web app",
     period: "2026",
-    layout: "panel",           // feature | device | browser | panel | terminal | compact
+    layout: "browser",         // feature | device | browser | compact
     tech: ["React", "Supabase"],
     liveUrl: "https://...",
     githubUrl: "https://github.com/...",

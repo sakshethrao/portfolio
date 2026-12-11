@@ -9,12 +9,12 @@ type V3 = [number, number, number];
 
 /**
  * One table drives the whole look. The desk is lit the way a real room is:
- * a sun (or at night, the desk lamp) that casts the shadows, a cool sky fill
+ * the moon and the desk lamp cast the shadows, with a cool sky fill
  * from the other side, and the room itself, a photographed interior
  * (Poly Haven "photo_studio_loft_hall", CC0), for ambient light and the
  * reflections in glass and metal.
  */
-export type MoodSpec = {
+type Light = {
   sun: { pos: V3; color: string; power: number; soft: number };
   sky: { pos: V3; color: string; power: number };
   /** how much of the room's own light reaches the desk */
@@ -26,27 +26,16 @@ export type MoodSpec = {
   exposure: number;
 };
 
-export type Mood = "night" | "golden";
-
-/** the desk is always night; golden is for the QuantumSight page, which is white */
-export const LIGHT: Record<Mood, MoodSpec> = {
-  golden: {
-    sun: { pos: [5.2, 2.3, -3.2], color: "#ffa55c", power: 3.8, soft: 6 },
-    sky: { pos: [-4, 4, 3], color: "#b8c6f2", power: 0.5 },
-    room: 0.5,
-    lamp: 0.3,
-    glow: 0.85,
-    exposure: 1.05,
-  },
-  night: {
-    sun: { pos: [-4, 5, -4.5], color: "#9db2ff", power: 0.85, soft: 6 },
-    sky: { pos: [3, 4, 4], color: "#8fa0dc", power: 0.22 },
-    room: 0.2,
-    lamp: 1,
-    glow: 1.15,
-    exposure: 1.18,
-  },
+/** it is always night */
+export const LIGHT: Light = {
+  sun: { pos: [-4, 5, -4.5], color: "#9db2ff", power: 0.85, soft: 6 },
+  sky: { pos: [3, 4, 4], color: "#8fa0dc", power: 0.22 },
+  room: 0.2,
+  lamp: 1,
+  glow: 1.15,
+  exposure: 1.18,
 };
+const SUN = new THREE.Vector3(...LIGHT.sun.pos).normalize().multiplyScalar(14).toArray() as V3;
 
 /**
  * Compile the reflection filter's shaders off the main thread; left to
@@ -130,30 +119,26 @@ function Room({ level }: { level: number }) {
 Room.preload = () => useLoader.preload(HDRLoader, "/studio/room.hdr");
 
 export function Lighting({
-  mood,
   area = 4.6,
   lamp,
 }: {
-  mood: Mood;
   /** half-width of the square the sun's shadow has to cover */
   area?: number;
   /** the desk lamp's bulb and where it points, if the scene has one */
   lamp?: { at: V3; to: V3 };
 }) {
-  const L = LIGHT[mood];
   const sun = useRef<THREE.DirectionalLight>(null);
   const spot = useRef<THREE.SpotLight>(null);
   const gl = useThree((s) => s.gl);
   const invalidate = useThree((s) => s.invalidate);
   const target = useMemo(() => new THREE.Object3D(), []);
-  const sunPos = useMemo(() => new THREE.Vector3(...L.sun.pos).normalize().multiplyScalar(14).toArray() as V3, [L]);
 
   useEffect(() => {
-    gl.toneMappingExposure = L.exposure;
-  }, [gl, L]);
+    gl.toneMappingExposure = LIGHT.exposure;
+  }, [gl]);
 
   // nothing on the desk moves on its own, so the shadow maps are drawn once
-  // per mood rather than every frame
+  // rather than every frame
   useEffect(() => {
     const bake = () => {
       for (const l of [sun.current, spot.current]) {
@@ -166,7 +151,7 @@ export function Lighting({
     bake();
     const t = setTimeout(bake, 400);
     return () => clearTimeout(t);
-  }, [mood, area, lamp, invalidate]);
+  }, [area, lamp, invalidate]);
 
   useEffect(() => {
     if (lamp) target.position.set(...lamp.to);
@@ -175,15 +160,15 @@ export function Lighting({
 
   return (
     <>
-      <Room level={L.room} />
+      <Room level={LIGHT.room} />
       <directionalLight
         ref={sun}
-        position={sunPos}
-        intensity={L.sun.power}
-        color={L.sun.color}
+        position={SUN}
+        intensity={LIGHT.sun.power}
+        color={LIGHT.sun.color}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-radius={L.sun.soft}
+        shadow-radius={LIGHT.sun.soft}
         shadow-bias={-0.0004}
         shadow-normalBias={0.025}
         shadow-camera-left={-area}
@@ -193,7 +178,7 @@ export function Lighting({
         shadow-camera-near={1}
         shadow-camera-far={30}
       />
-      <directionalLight position={L.sky.pos} intensity={L.sky.power} color={L.sky.color} />
+      <directionalLight position={LIGHT.sky.pos} intensity={LIGHT.sky.power} color={LIGHT.sky.color} />
       {lamp && (
         <>
           <primitive object={target} />
@@ -201,7 +186,7 @@ export function Lighting({
             ref={spot}
             position={lamp.at}
             target={target}
-            intensity={L.lamp * 20}
+            intensity={LIGHT.lamp * 20}
             color="#ffc98a"
             angle={1.22}
             penumbra={0.85}

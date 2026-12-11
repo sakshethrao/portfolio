@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { scroll, subscribeScroll } from "@/lib/scroll";
 import { useActiveSection } from "@/lib/useActiveSection";
 
 const ITEMS: { label: string; short?: string; href: string; key: string; wide?: boolean }[] = [
   { label: "Builds", href: "/#builds", key: "builds" },
   { label: "Experience", short: "Work", href: "/#experience", key: "experience" },
-  { label: "Travel", href: "/gallery", key: "travel" },
+  { label: "Photos", href: "/gallery", key: "travel" },
   { label: "Resume", href: "/resume", key: "resume", wide: true },
 ];
 
@@ -24,20 +24,8 @@ const RING = 2 * Math.PI * 15;
 export function Dock() {
   const pathname = usePathname();
   const section = useActiveSection("section", 0.5, [pathname]);
-  // is a dark band under the dock? Then the glass goes clear and the text white
-  const [probe, setProbe] = useState<number | null>(null);
-  useEffect(() => {
-    const set = () => setProbe(Math.max(2, window.innerHeight - 44));
-    set();
-    window.addEventListener("resize", set);
-    return () => window.removeEventListener("resize", set);
-  }, []);
-  const band = useActiveSection("nav", probe ?? 2000, [pathname, probe]);
-  // before the page is measured: the homepage opens on the dark desk
-  const onDark = probe === null ? pathname === "/" : band === "light";
   const ring = useRef<SVGCircleElement>(null);
   const left = useRef<HTMLSpanElement>(null);
-  const line = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let max = 1;
@@ -47,10 +35,9 @@ export function Dock() {
     const update = () => {
       const p = Math.min(1, Math.max(0, scroll.y / max));
       if (ring.current) ring.current.style.strokeDashoffset = String(RING * (1 - p));
-      if (line.current) line.current.style.transform = `scaleX(${p})`;
       if (left.current) {
         const pct = Math.round((1 - p) * 100);
-        left.current.textContent = pct <= 0 ? "DONE" : `${pct}% LEFT`;
+        left.current.textContent = pct <= 0 ? "That's it" : `${pct}% left`;
       }
     };
     const both = () => {
@@ -81,13 +68,7 @@ export function Dock() {
           : null;
 
   return (
-    <>
-      {/* how far through the page you are, along the very top edge */}
-      <div className="scroll-line" aria-hidden>
-        <div ref={line} />
-      </div>
-
-      <nav className="dock mono" aria-label="Primary" data-on={onDark ? "dark" : undefined}>
+      <nav className="dock" aria-label="Primary">
         <Link href="/" className="dock-home" aria-label="Saksheth Rao, back to the top">
           <svg viewBox="0 0 36 36" aria-hidden>
             <circle cx="18" cy="18" r="15" className="dock-ring-bg" />
@@ -96,7 +77,7 @@ export function Dock() {
           <span>SR</span>
         </Link>
         <span ref={left} className="dock-left" aria-hidden>
-          100% LEFT
+          100% left
         </span>
 
         <span className="dock-links">
@@ -118,6 +99,5 @@ export function Dock() {
           Contact me
         </Link>
       </nav>
-    </>
   );
 }

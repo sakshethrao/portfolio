@@ -21,10 +21,9 @@ export default function Template({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     first = false;
   }, []);
-  if (reduce) return <>{children}</>;
   return (
     <motion.div
-      initial={first ? false : { opacity: 0 }}
+      initial={first || reduce ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >

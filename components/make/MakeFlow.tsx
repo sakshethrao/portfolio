@@ -204,9 +204,9 @@ export function MakeFlow() {
         }}
       >
         <div style={{ overflowX: "auto", paddingBottom: 4 }}>
-          <div className="make-flow-row" style={{ display: "flex", alignItems: "flex-start", position: "relative", minWidth: 480 }}>
+          <div className="make-flow-row" style={{ display: "flex", alignItems: "flex-start", position: "relative" }}>
             {/* rail */}
-            <div style={{ position: "absolute", top: 27, left: 27, right: 27, height: 2, background: c.border, zIndex: 0 }}>
+            <div className="make-flow-rail" style={{ position: "absolute", top: 27, left: 27, right: 27, height: 2, background: c.border, zIndex: 0 }}>
               <div style={{ height: "100%", width: `${railPct}%`, background: c.purple, transition: "width .3s ease" }} />
             </div>
 

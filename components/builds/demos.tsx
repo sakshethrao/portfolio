@@ -1,37 +1,52 @@
-import { ParchiDemo } from "@/components/parchi/ParchiDemo";
+import type { Project } from "@/lib/types";
+import { DetectionViz } from "@/components/DetectionViz";
 import { MakeFlow } from "@/components/make/MakeFlow";
+import { ParchiDemo } from "@/components/parchi/ParchiDemo";
 import { TwoCentsDemo } from "@/components/twocents/TwoCentsDemo";
+import { ProjectPhone } from "@/components/work/ProjectPhone";
 
-/** the live demo for each web-app build, with the honest label that goes under it */
-export const DEMOS: Record<string, { node: React.ReactNode; caption: string }> = {
+type Build = {
+  /** the colour the room takes while this app is on */
+  room: string;
+  /** what to press, and what is and isn't real */
+  hint: string;
+  /** the width the demo is drawn at before it is scaled to fit the stage */
+  width: number;
+  /** needs the full width, with its words above it */
+  wide?: boolean;
+  demo: (project: Project, play: boolean) => React.ReactNode;
+};
+
+export const BUILDS: Record<string, Build> = {
   twocents: {
-    node: <TwoCentsDemo />,
-    caption: "CLICK THE COMMENT BOX AND THE REPLY WRITES ITSELF. THIS IS A RECREATION, AND THE FEED ISN'T LINKEDIN'S REAL SCREEN",
+    room: "#0f2a52",
+    hint: "Click the comment box and the reply writes itself. It's a recreation, so that isn't LinkedIn's real screen.",
+    width: 900,
+    demo: () => <TwoCentsDemo />,
+  },
+  quantumsight: {
+    room: "#15171b",
+    hint: "I don't have real fire footage, so this one's drawn. It shows what happens when it spots one.",
+    width: 900,
+    demo: (_, play) => <DetectionViz play={play} />,
+  },
+  nurture: {
+    room: "#1f3a24",
+    hint: "Tap Get started, then move around with the bar at the bottom.",
+    width: 340,
+    demo: (project) => <ProjectPhone project={project} maxScale={0.95} />,
   },
   parchi: {
-    node: <ParchiDemo />,
-    caption: "TRY IT. PROCESS THE SCREENSHOT, THEN OPEN THE DASHBOARD. IT'S A DEMO WITH MADE-UP PAYMENTS",
+    room: "#123d2c",
+    hint: "Process the screenshot, log it, then look at the dashboard. The payments are made up.",
+    width: 900,
+    demo: () => <ParchiDemo />,
   },
   "influencer-payment-os": {
-    node: <MakeFlow />,
-    caption: "HIT RUN ONCE AND WATCH IT GO STEP BY STEP. IT'S A REPLAY OF MY TEST RUN ON SAMPLE DATA",
+    room: "#2a1650",
+    hint: "Hit Run once and watch it go step by step. It's a replay of my test run on sample data.",
+    width: 1040,
+    wide: true,
+    demo: () => <MakeFlow />,
   },
-};
-
-/** the word set in the serif italic, per build */
-export const EMPHASIS: Record<string, string> = {
-  quantumsight: "a lot more",
-  nurture: "trust",
-  twocents: "your voice",
-  parchi: "logs itself",
-  "influencer-payment-os": "chasing",
-};
-
-/** each build sits on its own product's ground */
-export const TONE: Record<string, { bg: string; dark?: boolean }> = {
-  twocents: { bg: "#eaf2fd" },
-  quantumsight: { bg: "#0d0f10", dark: true },
-  nurture: { bg: "#fbf9f1" },
-  parchi: { bg: "#eaf6ef" },
-  "influencer-payment-os": { bg: "#f1eafc" },
 };

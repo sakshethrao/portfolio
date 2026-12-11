@@ -1,34 +1,26 @@
 import { site } from "@/content/site";
 import { Reveal } from "./Reveal";
-import { Magnetic } from "./Magnetic";
 
+/** the last thing on the page: back at the desk, with the lamp on */
 export function Contact() {
   return (
-    <section id="contact" data-section="contact" className="wrap" style={{ padding: "clamp(80px, 12vw, 160px) var(--pad) clamp(72px, 10vw, 130px)", borderTop: "1px solid var(--line)" }}>
-      <Reveal>
-        <div className="eyebrow" style={{ marginBottom: 22 }}>Contact</div>
-        <h2 className="display" style={{ fontWeight: 500, fontSize: "clamp(40px, 8vw, 128px)", margin: 0, maxWidth: 1100 }}>
-          Have something <span className="serif-i" style={{ fontSize: "1.08em" }}>interesting</span><br />in mind?
+    <section id="contact" data-section="contact" style={{ paddingTop: "clamp(90px, 13vw, 190px)", overflow: "hidden" }}>
+      <Reveal className="wrap" style={{ position: "relative", zIndex: 1 }}>
+        <h2 className="display" style={{ fontWeight: 500, fontSize: "clamp(44px, 8.4vw, 132px)", margin: 0, maxWidth: "9em" }}>
+          Have something in mind?
         </h2>
-        <div className="grid-12" style={{ marginTop: "clamp(28px, 4vw, 48px)", rowGap: 24, alignItems: "center" }}>
-          <p style={{ gridColumn: "1 / span 12", fontSize: "clamp(16px, 1.6vw, 20px)", lineHeight: 1.5, color: "var(--muted)", margin: 0, maxWidth: 440 }} className="contact-note">
-            Could be a product idea, a QuantumSight pilot or a role you&rsquo;re hiring for. If you just want to talk cricket, that works too.
-          </p>
-          <div style={{ gridColumn: "1 / span 12", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }} className="contact-actions">
-            <Magnetic>
-              <a href={`mailto:${site.email}`} className="pill-solid" style={{ fontSize: 13.5, padding: "14px 22px" }}>
-                {site.email} ↗
-              </a>
-            </Magnetic>
-            <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="pill-outline">LinkedIn ↗</a>
-          </div>
+        <p style={{ fontSize: "clamp(18px, 1.7vw, 24px)", lineHeight: 1.45, color: "var(--muted)", margin: "24px 0 0", maxWidth: "30em" }}>
+          Could be a product idea, a QuantumSight pilot or a role you&rsquo;re hiring for. If you just want to talk cricket, that works too.
+        </p>
+        <div style={{ display: "flex", gap: "16px 28px", flexWrap: "wrap", alignItems: "center", marginTop: "clamp(24px, 3vw, 40px)" }}>
+          <a href={`mailto:${site.email}`} className="close-mail">{site.email}</a>
+          <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="pill-outline">LinkedIn ↗</a>
         </div>
       </Reveal>
+      <div className="close-desk" aria-hidden />
       <style>{`
-        @media (min-width: 900px) {
-          .contact-note { grid-column: 1 / span 5 !important; }
-          .contact-actions { grid-column: 7 / span 6 !important; }
-        }
+        .close-mail { font-size: clamp(22px, 3.2vw, 46px); font-weight: 500; letter-spacing: -0.015em; color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; transition: color .2s var(--ease); }
+        .close-mail:hover { color: var(--ink); }
       `}</style>
     </section>
   );

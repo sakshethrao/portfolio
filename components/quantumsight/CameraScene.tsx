@@ -49,7 +49,7 @@ export default function CameraScene({ accent }: { accent: string }) {
       >
         <Suspense fallback={null}>
           <DemandFrames />
-          <Lighting mood="golden" area={2.4} />
+          <Lighting area={2.4} />
           <Slab />
           <ItemCtx.Provider value={{ hover: false, accent }}>
             <group position={[-0.45, 0, 0]}>

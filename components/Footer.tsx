@@ -10,9 +10,9 @@ export function Footer() {
   const handle = site.socials.instagram.replace(/\/$/, "").split("/").pop();
 
   return (
-    <footer style={{ borderTop: "1px solid var(--line)" }}>
+    <footer>
       <div
-        className="wrap mono"
+        className="wrap"
         style={{
           paddingTop: 22,
           paddingBottom: 26,
@@ -21,15 +21,14 @@ export function Footer() {
           alignItems: "center",
           gap: 20,
           flexWrap: "wrap",
-          fontSize: 11,
-          letterSpacing: "0.05em",
-          color: "var(--muted-2)",
+          fontSize: 14,
+          color: "var(--muted)",
         }}
       >
         <span>© {year} {site.name}</span>
 
         <span style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "center" }}>
-          <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="link-underline">LINKEDIN ↗</a>
+          <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="link-underline">LinkedIn ↗</a>
           <a href={site.socials.instagram} target="_blank" rel="noreferrer" className="link-underline ig-peek" style={{ position: "relative" }}>
             @{handle}
             {peek.length > 0 && (
@@ -41,8 +40,8 @@ export function Footer() {
               </span>
             )}
           </a>
-          <a href={site.socials.github} target="_blank" rel="noreferrer" className="link-underline">GITHUB ↗</a>
-          <a href={`mailto:${site.email}`} className="link-underline">EMAIL ↗</a>
+          <a href={site.socials.github} target="_blank" rel="noreferrer" className="link-underline">GitHub ↗</a>
+          <a href={`mailto:${site.email}`} className="link-underline">Email ↗</a>
           <AccentSwatches />
         </span>
 

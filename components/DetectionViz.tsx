@@ -165,7 +165,7 @@ function layer(w: number, h: number) {
   return c;
 }
 
-export function DetectionViz({ cam = "CAM 04 · FLOOR 2", compact = false, play = true }: { cam?: string; compact?: boolean; /** false holds it still, e.g. while its panel is not the one showing */ play?: boolean }) {
+export function DetectionViz({ cam = "CAM 04 · FLOOR 2", play = true }: { cam?: string; /** false holds it still, e.g. while its panel is not the one showing */ play?: boolean }) {
   const reduce = !!useReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -609,15 +609,15 @@ export function DetectionViz({ cam = "CAM 04 · FLOOR 2", compact = false, play 
   }, [reduce]);
 
   const alarm = phase >= 1;
-  const fs = compact ? 8 : 9.5;
 
   return (
     <div
       ref={wrap}
       style={{
+        containerType: "inline-size",
         background: "#0d0f10",
         borderRadius: 16,
-        padding: compact ? 10 : 12,
+        padding: 12,
         fontFamily: "var(--font-mono), monospace",
         border: `1px solid ${alarm ? "rgba(255,77,58,0.55)" : "rgba(255,255,255,0.06)"}`,
         boxShadow: alarm ? "0 0 0 1px rgba(255,77,58,0.25), 0 0 28px -6px rgba(255,77,58,0.45)" : "none",
@@ -625,9 +625,9 @@ export function DetectionViz({ cam = "CAM 04 · FLOOR 2", compact = false, play 
       }}
     >
       {/* header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", color: "rgba(255,255,255,0.45)", fontSize: fs, letterSpacing: "0.04em", marginBottom: 8 }}>
-        <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
-          <span style={{ width: 5, height: 5, borderRadius: 99, background: "#ff3b30", display: "inline-block", animation: reduce ? undefined : "qs-flicker 1.6s infinite" }} />
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", color: "rgba(255,255,255,0.7)", fontSize: "max(11px, 1.7cqw)", letterSpacing: "0.04em", marginBottom: "max(8px, 1.1cqw)" }}>
+        <span style={{ display: "flex", alignItems: "center", gap: "0.6em" }}>
+          <span style={{ width: "0.55em", height: "0.55em", borderRadius: 99, background: "#ff3b30", display: "inline-block", animation: reduce ? undefined : "qs-flicker 1.6s infinite" }} />
           REC · {cam}
         </span>
         <span ref={clock}>19:24:07</span>
@@ -642,12 +642,12 @@ export function DetectionViz({ cam = "CAM 04 · FLOOR 2", compact = false, play 
           role="status"
           style={{
             position: "absolute",
-            left: compact ? 6 : 8,
-            top: compact ? 6 : 8,
+            left: "1.6cqw",
+            top: "1.6cqw",
             display: "flex",
             flexDirection: "column",
-            gap: 3,
-            fontSize: compact ? 7.5 : 9,
+            gap: "0.4em",
+            fontSize: "max(11px, 2cqw)",
             fontWeight: 600,
             letterSpacing: "0.05em",
             pointerEvents: "none",
@@ -658,7 +658,7 @@ export function DetectionViz({ cam = "CAM 04 · FLOOR 2", compact = false, play 
               alignSelf: "flex-start",
               background: RED,
               color: "#0d0f10",
-              padding: compact ? "2px 5px" : "3px 7px",
+              padding: "0.35em 0.7em",
               borderRadius: 3,
               opacity: alarm ? 1 : 0,
               transform: alarm ? "none" : "translateY(-4px)",
@@ -673,7 +673,7 @@ export function DetectionViz({ cam = "CAM 04 · FLOOR 2", compact = false, play 
               background: "rgba(13,15,16,0.82)",
               color: "#fff",
               border: "1px solid rgba(255,255,255,0.18)",
-              padding: compact ? "2px 5px" : "3px 7px",
+              padding: "0.35em 0.7em",
               borderRadius: 3,
               opacity: phase >= 2 ? 1 : 0,
               transform: phase >= 2 ? "none" : "translateY(-4px)",
@@ -686,10 +686,10 @@ export function DetectionViz({ cam = "CAM 04 · FLOOR 2", compact = false, play 
       </div>
 
       {/* what it sees right now */}
-      <div style={{ display: "flex", gap: 6, marginTop: 8, fontSize: compact ? 8 : 8.5, letterSpacing: "0.03em", alignItems: "center", minHeight: 16 }}>
+      <div style={{ display: "flex", gap: "0.7em", marginTop: "max(8px, 1.1cqw)", fontSize: "max(11px, 1.6cqw)", alignItems: "center", minHeight: "2em" }}>
         {phase === 0 ? <Chip dot={GREEN}>MONITORING</Chip> : <Chip dot={RED}>FIRE 1</Chip>}
         {phase >= 3 && <Chip dot={AMBER}>SMOKE 1</Chip>}
-        <span style={{ marginLeft: "auto", color: "rgba(255,255,255,0.3)" }}>YOLOv8 · EDGE</span>
+        <span style={{ marginLeft: "auto", color: "rgba(255,255,255,0.6)" }}>YOLOv8 · EDGE</span>
       </div>
     </div>
   );
@@ -697,8 +697,8 @@ export function DetectionViz({ cam = "CAM 04 · FLOOR 2", compact = false, play 
 
 function Chip({ dot, children }: { dot: string; children: React.ReactNode }) {
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "rgba(255,255,255,0.6)", background: "rgba(255,255,255,0.05)", borderRadius: 99, padding: "2px 7px" }}>
-      <span style={{ width: 4, height: 4, borderRadius: 99, background: dot }} />
+    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5em", color: "rgba(255,255,255,0.8)", background: "rgba(255,255,255,0.08)", borderRadius: 99, padding: "0.3em 0.9em" }}>
+      <span style={{ width: "0.5em", height: "0.5em", borderRadius: 99, background: dot }} />
       {children}
     </span>
   );

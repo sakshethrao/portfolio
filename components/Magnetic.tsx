@@ -25,14 +25,6 @@ export function Magnetic({
   const x = useSpring(mx, { stiffness: 260, damping: 18, mass: 0.4 });
   const y = useSpring(my, { stiffness: 260, damping: 18, mass: 0.4 });
 
-  if (reduce) {
-    return (
-      <div style={{ display: "inline-block", ...style }} className={className}>
-        {children}
-      </div>
-    );
-  }
-
   return (
     <motion.div
       ref={ref}
@@ -40,7 +32,7 @@ export function Magnetic({
       style={{ display: "inline-block", x, y, ...style }}
       onPointerMove={(e) => {
         const r = ref.current?.getBoundingClientRect();
-        if (!r) return;
+        if (reduce || !r) return;
         const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
         const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
         mx.set(Math.max(-1, Math.min(1, dx)) * pull);

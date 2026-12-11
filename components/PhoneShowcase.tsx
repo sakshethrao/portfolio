@@ -60,14 +60,12 @@ export function PhoneShowcase({
 
       {hasScreens && hint && (
         <div
-          className="mono"
           style={{
             position: "absolute",
             bottom: 14,
             left: "50%",
             transform: "translateX(-50%)",
-            fontSize: 10,
-            letterSpacing: "0.04em",
+            fontSize: 13,
             color: "var(--faint)",
             pointerEvents: "none",
           }}

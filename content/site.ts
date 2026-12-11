@@ -20,8 +20,6 @@ export const site = {
     github: "https://github.com/sakshethrao",
   },
 
-  /** footer build-credit line, mirrors the mockup */
-
   /** Google Analytics 4 measurement ID. Public by design — it ships in the
    *  page source of every GA site. Blank disables analytics entirely. */
   analytics: {

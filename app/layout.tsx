@@ -22,20 +22,22 @@ const display = Bricolage_Grotesque({
   display: "swap",
 });
 
-// one italic serif, for a single emphasised word per heading
+// one italic word, in the hero and nowhere else
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
+  style: "italic",
   variable: "--font-serif",
   display: "swap",
 });
 
+// for the apps on show and the CCTV overlay
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
+  preload: false, // only inside the demos
 });
 
 // used only inside the Nurture app preview, to match that product's type
@@ -47,10 +49,11 @@ const jakarta = Plus_Jakarta_Sans({
   preload: false, // not on the first screen
 });
 
-const url = "https://sakshethbuilds.com";
+const url = "https://www.sakshethbuilds.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
+  alternates: { canonical: "./" },
   title: {
     default: `${site.name} | I like building things`,
     template: `%s | ${site.name}`,
@@ -75,8 +78,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: "#0b0d11",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -85,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AccentProvider>
           <SmoothScroll>
-            <a href="#main" className="skip mono">
+            <a href="#main" className="skip">
               Skip to content
             </a>
             <main id="main">{children}</main>
