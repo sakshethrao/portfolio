@@ -2,7 +2,8 @@
 
 /* ---------------------------------------------------------------------------
    Tokens. One dark room from the desk at the top to the desk at the bottom.
-   The apps inside it keep their own light palettes (see .demo).
+   The apps keep their own light palettes (.demo), and most of them light the
+   room around them too (.lit).
    --------------------------------------------------------------------------- */
 :root {
   --paper: #0b0d11;
@@ -87,6 +88,21 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+}
+/* a room lit by its app: pale ground, dark words */
+.lit {
+  --paper: #ffffff;
+  --ink: #121212;
+  --line: rgba(18, 18, 18, 0.12);
+  --line-strong: rgba(18, 18, 18, 0.3);
+  --muted: rgba(18, 18, 18, 0.74);
+  --faint: rgba(18, 18, 18, 0.68);
+  --status-live: #1a7f4e;
+  --status-exp: #9a6200;
+  color: var(--ink);
+}
+.lit :focus-visible {
+  outline-color: var(--ink);
 }
 /* the apps on show: their own light screens, whatever the room is doing */
 .demo {
@@ -672,9 +688,12 @@ footer { padding-bottom: var(--dock-space); }
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(58% 70% at 68% 50%, rgba(255, 255, 255, 0.13), transparent 72%);
+  background: radial-gradient(58% 70% at 68% 50%, rgba(255, 255, 255, 0.9), transparent 72%);
+  opacity: 0.14;
+  transition: opacity 0.7s var(--ease);
   pointer-events: none;
 }
+.show-stage.lit::before { opacity: 1; }
 .show-rail { position: relative; list-style: none; margin: 0 auto; padding-block: 0; width: 100%; display: flex; gap: clamp(12px, 1.6vw, 24px); }
 .show-rail li { flex: 1; min-width: 0; }
 .show-rail button {

@@ -12,7 +12,7 @@ export function Spread({ project, detail = false }: { project: Project; detail?:
   return (
     <section
       id={`build-${project.slug}`}
-      className="spread"
+      className={`spread${build && !build.dark ? " lit" : ""}`}
       data-build={project.slug}
       data-wide={project.layout === "browser" || undefined}
       style={{ background: build?.room, paddingTop: detail ? "clamp(24px, 4vh, 48px)" : undefined }}

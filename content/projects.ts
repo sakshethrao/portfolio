@@ -9,6 +9,31 @@ import type { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
+    slug: "quantumsight",
+    title: "QuantumSight",
+    tagline: "Your CCTV cameras could be doing a lot more than recording.",
+    status: "BUILDING",
+    category: "Computer vision",
+    period: "2025 to now",
+    layout: "feature",
+    featured: true,
+    tech: ["YOLOv8", "Edge Inference", "Python", "React"],
+    caseStudy: {
+      problem:
+        "Most buildings already have cameras everywhere. Someone still has to watch them, or go through the footage after something has happened.",
+      approach:
+        "We connect AI to the cameras that are already up. When it spots a fire, or someone in an area they shouldn't be in, it tells a person right then.",
+      outcome: "The prototype works on live camera feeds, and we're running early pilots now.",
+      stages: [
+        { label: "Concept", state: "done" },
+        { label: "Prototype", state: "done" },
+        { label: "Pilot", state: "current" },
+        { label: "Scale", state: "todo" },
+      ],
+      notes: ["Existing CCTV → QS AI Box on site → cloud check → alerts dashboard."],
+    },
+  },
+  {
     slug: "twocents",
     title: "TwoCents",
     tagline: "A reply in your voice is already written by the time you click Comment.",
@@ -50,31 +75,6 @@ export const projects: Project[] = [
         body: "It started at 3 free comments, then became a trial of 7. In November I settled on 2 a day, every day.",
       },
     ],
-  },
-  {
-    slug: "quantumsight",
-    title: "QuantumSight",
-    tagline: "Your CCTV cameras could be doing a lot more than recording.",
-    status: "BUILDING",
-    category: "Computer vision",
-    period: "2025 to now",
-    layout: "feature",
-    featured: true,
-    tech: ["YOLOv8", "Edge Inference", "Python", "React"],
-    caseStudy: {
-      problem:
-        "Most buildings already have cameras everywhere. Someone still has to watch them, or go through the footage after something has happened.",
-      approach:
-        "We connect AI to the cameras that are already up. When it spots a fire, or someone in an area they shouldn't be in, it tells a person right then.",
-      outcome: "The prototype works on live camera feeds, and we're running early pilots now.",
-      stages: [
-        { label: "Concept", state: "done" },
-        { label: "Prototype", state: "done" },
-        { label: "Pilot", state: "current" },
-        { label: "Scale", state: "todo" },
-      ],
-      notes: ["Existing CCTV → QS AI Box on site → cloud check → alerts dashboard."],
-    },
   },
   {
     slug: "nurture",

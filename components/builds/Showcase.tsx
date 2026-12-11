@@ -20,6 +20,7 @@ export function Showcase({ projects }: { projects: Project[] }) {
   const rail = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
   const n = projects.length;
+  const room = BUILDS[projects[active].slug];
 
   useEffect(() => {
     const el = wrap.current;
@@ -64,7 +65,7 @@ export function Showcase({ projects }: { projects: Project[] }) {
         <span key={p.slug} id={`build-${p.slug}`} data-build={p.slug} aria-hidden style={{ position: "absolute", top: `calc(${i * SEG * 100}vh + 8px)`, left: 0, width: 1, height: 1 }} />
       ))}
 
-      <div className="show-stage" style={{ background: BUILDS[projects[active].slug].room }}>
+      <div className={`show-stage${room.dark ? "" : " lit"}`} style={{ background: room.room }}>
         <ol ref={rail} className="wrap show-rail" aria-label="Builds">
           {projects.map((p, i) => (
             <li key={p.slug}>
