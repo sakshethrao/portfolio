@@ -1,6 +1,7 @@
 import { preload } from "react-dom";
 import { Studio } from "@/components/studio/Studio";
 import { Builds } from "@/components/builds/Builds";
+import { Briefs } from "@/components/briefs/Briefs";
 import { Experience } from "@/components/Experience";
 import { Journal } from "@/components/Journal";
 import { Contact } from "@/components/Contact";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <link rel="preload" as="image" href="/studio/poster-night-port.webp" media="(max-aspect-ratio: 1049/1000)" fetchPriority="high" />
       <Studio />
       <Builds />
+      <Briefs />
       <Experience />
       <Journal />
       <Contact />

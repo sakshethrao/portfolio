@@ -5,13 +5,17 @@ import { Reveal } from "@/components/Reveal";
 import { Spread } from "@/components/builds/Spread";
 import { SpreadLedger } from "@/components/builds/SpreadLedger";
 import { projects, getProject, publicProjects } from "@/content/projects";
+import { briefs, getBrief } from "@/content/briefs";
+import { BriefPage } from "@/components/briefs/BriefPage";
 
 export function generateStaticParams() {
-  return projects.filter((p) => !p.private && p.slug !== "quantumsight").map((p) => ({ slug: p.slug }));
+  return [...projects.filter((p) => !p.private && p.slug !== "quantumsight"), ...briefs].map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const b = getBrief(slug);
+  if (b) return { title: `${b.company}, a one-day brief`, description: b.question };
   const p = getProject(slug);
   if (!p) return {};
   return { title: p.title, description: p.tagline };
@@ -19,6 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const b = getBrief(slug);
+  if (b) return <BriefPage brief={b} />;
   const p = getProject(slug);
   if (!p || p.private) notFound();
   if (p.slug === "quantumsight") notFound(); // has its own page
@@ -71,13 +77,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <span>{o.tagline}</span>
             </Link>
           ))}
-        <style>{`
-          .more-build { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 40px; align-items: baseline; padding: 14px 0; }
-          .more-build .display { font-weight: 500; font-size: clamp(24px, 2.8vw, 40px); transition: color .2s var(--ease); }
-          .more-build span + span { font-size: 16px; color: var(--muted); }
-          .more-build:hover .display { color: var(--accent); }
-          @media (max-width: 700px) { .more-build { grid-template-columns: 1fr; } }
-        `}</style>
       </section>
     </>
   );

@@ -770,3 +770,144 @@ footer { padding-bottom: var(--dock-space); }
 @media (max-width: 640px) {
   .studio-hint { display: none !important; }
 }
+
+/* ---------------------------------------------------------------------------
+   One day, one brief: each room in its deck's colours, the thing to try on a
+   panel in the deck's second colour. Words in the room are tinted from its ink.
+   --------------------------------------------------------------------------- */
+.brief {
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 36%, transparent);
+  --muted: color-mix(in srgb, var(--ink) 80%, transparent);
+  --faint: color-mix(in srgb, var(--ink) 70%, transparent);
+  --accent: var(--brief-accent);
+  --on-accent: var(--paper);
+  padding-block: clamp(56px, 8vw, 120px);
+}
+.brief :focus-visible { outline-color: var(--ink); }
+.brief-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+@media (max-width: 900px) { .brief-cols { grid-template-columns: 1fr; } }
+.brief-copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.brief-q { margin: 0; font-weight: 500; font-size: clamp(34px, 3.9vw, 62px); line-height: 1.02; letter-spacing: -0.025em; }
+.brief-a { margin: 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; }
+.brief-meta { margin: 0; font-size: 15px; color: var(--muted); }
+.brief-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.brief[data-brief="pepperfry"] { --on-accent: var(--ink); }
+.brief[data-brief="perfora"] { --muted: color-mix(in srgb, var(--ink) 94%, transparent); }
+
+.brief-try {
+  --p-ground: #2a241f; --p-ink: #f2eee5; --p-accent: #e15c1e;
+  background: var(--p-ground);
+  color: var(--p-ink);
+  border-radius: 14px;
+  padding: clamp(20px, 2.4vw, 34px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+.brief[data-brief="perfora"] .brief-try { --p-ground: #e4f2ff; --p-ink: #111111; --p-accent: #7352d5; }
+.brief[data-brief="cha-cha"] .brief-try { --p-ground: #f4ece1; --p-ink: #273661; --p-accent: #c86232; }
+.brief-try :focus-visible { outline-color: var(--p-accent); }
+
+/* a range slider drawn in the panel's colours; --p is how far it's filled */
+.brief-try input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: linear-gradient(var(--p-accent), var(--p-accent)) 0 50% / var(--p, 0%) 4px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--p-ink) 22%, transparent), color-mix(in srgb, var(--p-ink) 22%, transparent)) 0 50% / 100% 4px no-repeat;
+  cursor: pointer;
+}
+.brief-try input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--p-accent);
+  border: 3px solid var(--p-ground);
+  box-shadow: 0 0 0 1px var(--p-accent), 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s var(--ease);
+}
+.brief-try input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--p-accent);
+  border: 3px solid var(--p-ground);
+  box-shadow: 0 0 0 1px var(--p-accent);
+}
+.brief-try input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
+
+/* Pepperfry: the index, re-ranked as you drag */
+.pf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.pf-title { margin: 0; font-size: 15px; font-weight: 600; }
+.pf-score { margin: 0; font-size: 15px; }
+.pf-score strong { font-size: 28px; font-weight: 600; color: var(--p-accent); margin: 0 6px; }
+.pf-list { position: relative; list-style: none; margin: 0 0 22px; padding: 0; }
+.pf-row {
+  position: absolute; left: 0; right: 0; top: 0; height: 28px;
+  display: grid; grid-template-columns: 26px minmax(0, 9.5em) minmax(0, 1fr) 3em; align-items: center; gap: 10px;
+  font-size: 14px;
+  transition: transform 0.45s var(--ease);
+}
+.pf-rank { color: color-mix(in srgb, var(--p-ink) 68%, transparent); }
+.pf-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--p-ink) 10%, transparent); overflow: hidden; }
+.pf-bar span { display: block; height: 100%; border-radius: 4px; background: color-mix(in srgb, var(--p-ink) 40%, transparent); }
+.pf-v { text-align: right; }
+.pf-row[data-us] { font-weight: 700; z-index: 1; }
+.pf-row[data-us] .pf-bar span { background: var(--p-accent); }
+.pf-slider { display: block; }
+.pf-slider-top, .pfa-lever-top { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 4px; }
+.pf-marks { position: relative; display: block; height: 18px; margin-top: 4px; font-size: 13px; color: color-mix(in srgb, var(--p-ink) 72%, transparent); }
+.pf-marks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.pf-marks span:first-child { transform: none; }
+.pf-marks span:last-child { transform: translateX(-100%); }
+
+/* Perfora: the leak, and two levers */
+.pfa-funnel { display: grid; gap: 14px; margin-bottom: 26px; }
+.pfa-step { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 15px; }
+.pfa-step strong { font-size: 22px; font-weight: 600; }
+.pfa-step i { grid-column: 1 / -1; display: block; height: 10px; min-width: 6px; border-radius: 5px; background: var(--p-accent); transition: width 0.4s var(--ease); }
+.pfa-step:nth-child(3) i { background: color-mix(in srgb, var(--p-accent) 45%, transparent); }
+.pfa-lever { display: block; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); margin-top: 16px; }
+.pfa-out { display: block; margin-top: 6px; font-size: 17px; font-weight: 600; color: var(--p-accent); min-height: 1.5em; }
+.pfa-note { margin: 18px 0 0; font-size: 13px; line-height: 1.5; color: color-mix(in srgb, var(--p-ink) 72%, transparent); }
+
+/* Cha Cha: four questions, then your group and the price ladder */
+.cc { min-height: 440px; display: flex; flex-direction: column; justify-content: center; }
+.cc-q, .cc-result { animation: cc-in 0.45s var(--ease); }
+@keyframes cc-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+.cc-count { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.cc-ask { margin: 0; font-family: var(--font-display), sans-serif; font-variation-settings: "opsz" 96; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 3.2vw, 46px); line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance; }
+.cc-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.cc-option {
+  min-height: 48px; padding: 0 22px; border-radius: 99px; cursor: pointer;
+  border: 1.5px solid var(--p-ink); background: transparent; font-size: 16px; font-weight: 600;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.12s var(--ease);
+}
+.cc-option:hover { background: var(--p-ink); color: var(--p-ground); }
+.cc-option:active { transform: scale(0.97); }
+.cc-back { align-self: flex-start; margin-top: 22px; min-height: 40px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.cc-share { margin: 10px 0 0; font-size: 16px; }
+.cc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; }
+.cc-stats dt { font-family: var(--font-display), sans-serif; font-variation-settings: "opsz" 96; font-weight: 800; font-size: clamp(30px, 3vw, 42px); line-height: 1; color: var(--p-accent); }
+.cc-stats dd { margin: 6px 0 0; font-size: 14px; line-height: 1.35; }
+.cc-plan { margin: 20px 0 0; font-size: 16px; line-height: 1.5; max-width: 34em; }
+.cc-ladder { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cc-ladder li { padding: 10px 8px; border-radius: 8px; background: color-mix(in srgb, var(--p-ink) 8%, transparent); display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.cc-ladder strong { font-size: 14px; }
+.cc-ladder li[data-us] { background: var(--p-ink); color: var(--p-ground); }
+@media (max-width: 700px) {
+  .cc-ladder { grid-template-columns: 1fr 1fr; }
+  .cc-ladder li[data-us] { grid-column: 1 / -1; }
+}
+
+/* the brief's own page: the deck's argument, slide by slide */
+.brief-step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
+.brief-step img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.7); }
+@media (max-width: 900px) { .brief-step { grid-template-columns: 1fr; } }
+
+/* the list of the other builds or briefs at the foot of a page */
+.more-build { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4px 40px; align-items: baseline; padding: 14px 0; }
+.more-build .display { font-weight: 500; font-size: clamp(24px, 2.8vw, 40px); transition: color .2s var(--ease); }
+.more-build span + span { font-size: 16px; color: var(--muted); }
+.more-build:hover .display { color: var(--accent); }
+@media (max-width: 700px) { .more-build { grid-template-columns: 1fr; } }
