@@ -294,8 +294,9 @@ button {
 }
 
 /* the words for a build: shared by the spread and the pinned stage */
-.stage-copy { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.stage-title { margin: 0; overflow-wrap: break-word; font-weight: 500; font-size: clamp(40px, 4.6vw, 76px); letter-spacing: -0.025em; }
+.stage-copy { display: flex; flex-direction: column; gap: 16px; min-width: 0; container-type: inline-size; }
+/* 16cqi keeps the longest one-word name (QuantumSight, about 5.8em) on one line in its column */
+.stage-title { margin: 0; overflow-wrap: break-word; font-weight: 500; font-size: min(clamp(40px, 4.6vw, 76px), 16cqi); letter-spacing: -0.025em; }
 .stage-tagline { margin: 0; max-width: 30em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; color: var(--ink); }
 .stage-meta { display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; font-size: 15px; color: var(--muted); }
 .stage-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
